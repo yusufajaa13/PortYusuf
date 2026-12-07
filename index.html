@@ -16,722 +16,1736 @@
     rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
 
-  <script>
-    tailwind.config = {
-      darkMode: "class",
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-          },
-          colors: {
-            primary: {
-              50: "#eff6ff",
-              100: "#dbeafe",
-              200: "#bfdbfe",
-              300: "#93c5fd",
-              400: "#60a5fa",
-              500: "#3b82f6",
-              600: "#2563eb",
-              700: "#1d4ed8",
-              800: "#1e40af",
-              900: "#1e3a8a",
-              950: "#172554",
-            },
-          },
-          boxShadow: {
-            soft: "0 10px 30px rgba(0,0,0,0.08)",
-            darksoft: "0 10px 30px rgba(0,0,0,0.25)",
-          }
-        },
-      },
-    };
-  </script>
-
-  <style>
-    body {
-      font-family: 'Inter', sans-serif;
-    }
-
-    html {
-      scroll-padding-top: 90px;
-    }
-
-    ::selection {
-      background: rgba(37, 99, 235, 0.18);
-      color: inherit;
-    }
-
-    .glass {
-      background: rgba(255, 255, 255, 0.75);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-    }
-
-    .dark .glass {
-      background: rgba(2, 6, 23, 0.75);
-    }
-
-    .gradient-text {
-      background: linear-gradient(to right, #2563eb, #60a5fa);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .section-title::after {
-      content: "";
-      display: block;
-      width: 80px;
-      height: 4px;
-      margin: 12px auto 0;
-      border-radius: 9999px;
-      background: linear-gradient(to right, #2563eb, #60a5fa);
-    }
-
-    .project-card,
-    .skill-card,
-    .info-card {
-      transition: all 0.35s ease;
-    }
-
-    .project-card:hover,
-    .skill-card:hover,
-    .info-card:hover {
-      transform: translateY(-8px);
-    }
-
-    .project-card img {
-      transition: transform 0.4s ease;
-    }
-
-    .project-card:hover img {
-      transform: scale(1.04);
-    }
-
-    .reveal {
-      opacity: 0;
-      transform: translateY(30px);
-      transition: all 0.8s ease;
-    }
-
-    .reveal.active {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    input,
-    textarea,
-    button,
-    a {
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    @media (max-width: 640px) {
-      .section-title::after {
-        width: 60px;
-        height: 3px;
-        margin-top: 10px;
-      }
-    }
-  </style>
+  <script src="script.js"></script>
+  <link rel="stylesheet" href="style.css" />
 </head>
 
-<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300">
+<body class="bg-neutral-50 text-neutral-900 dark:bg-black dark:text-neutral-100 transition-colors duration-300">
 
-  <!-- Header -->
-  <header class="fixed top-0 left-0 w-full z-50 border-b border-slate-200/70 dark:border-slate-800 glass">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
-      <a href="#home" class="text-2xl font-black tracking-tight gradient-text">MYF</a>
+  <!-- Scroll Progress Bar -->
+  <div class="fixed top-0 left-0 w-full h-[3px] z-[60] bg-transparent pointer-events-none">
+    <div id="scroll-progress"
+      class="h-full w-0 bg-gradient-to-r from-primary-600 via-primary-400 to-cyan-400 transition-[width] duration-75">
+    </div>
+  </div>
 
-      <nav class="hidden md:flex items-center gap-8 text-sm font-medium">
-        <a href="#home" class="hover:text-primary-600 transition">Home</a>
-        <a href="#about" class="hover:text-primary-600 transition">About</a>
-        <a href="#skills" class="hover:text-primary-600 transition">Skills</a>
-        <a href="#projects" class="hover:text-primary-600 transition">Projects</a>
-        <a href="#contact" class="hover:text-primary-600 transition">Contact</a>
+  <!-- Innovative Dynamic Morphing & Responsive Header -->
+  <header id="main-header" class="fixed top-0 left-0 w-full z-50 px-3 sm:px-6 pt-3 sm:pt-4 transition-all duration-300">
+    <div id="nav-container"
+      class="max-w-7xl mx-auto px-3.5 sm:px-5 py-2.5 rounded-full border border-neutral-200/80 dark:border-neutral-800/90 glass shadow-soft dark:shadow-darksoft flex items-center justify-between gap-2 sm:gap-3 transition-all duration-300">
+
+      <!-- Brand + Live Mobile Section Indicator -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <a href="#home" class="flex items-center gap-2.5 pl-0.5 group shrink-0">
+          <span
+            class="relative w-9 h-9 rounded-full bg-neutral-900 dark:bg-white text-white dark:text-black flex items-center justify-center font-black text-sm tracking-tight group-hover:scale-105 transition">
+            M
+            <span class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-500 ring-2 ring-white dark:ring-black"></span>
+          </span>
+          <div class="leading-tight">
+            <span class="text-base sm:text-lg font-black tracking-tight gradient-text block">MYF</span>
+            <span class="hidden sm:block text-[10px] uppercase tracking-widest text-neutral-500 dark:text-neutral-400">
+              Backend Dev
+            </span>
+          </div>
+        </a>
+
+        <!-- Mobile Active Section Pill -->
+        <span id="mobile-current-section"
+          class="md:hidden inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-neutral-100 dark:bg-neutral-900 border border-neutral-200/80 dark:border-neutral-800 text-[11px] font-medium text-neutral-700 dark:text-neutral-300 truncate">
+          <span class="w-1.5 h-1.5 rounded-full bg-primary-500"></span>
+          <span>Home</span>
+        </span>
+      </div>
+
+      <!-- Desktop Floating Pill Navigation with Sliding Indicator -->
+      <nav id="desktop-nav" aria-label="Primary Navigation"
+        class="hidden md:flex relative items-center gap-0.5 p-1 rounded-full bg-neutral-100/90 dark:bg-neutral-900/90 border border-neutral-200/70 dark:border-neutral-800">
+        <span id="nav-pill-indicator" aria-hidden="true"
+          class="absolute top-1 bottom-1 left-1 rounded-full bg-neutral-900 dark:bg-white shadow-sm pointer-events-none">
+        </span>
+
+        <a href="#home" data-section="home"
+          class="nav-link active relative z-10 px-3.5 lg:px-4 py-1.5 rounded-full text-xs lg:text-sm font-medium text-neutral-600 dark:text-neutral-300 hover:text-neutral-900 dark:hover:text-white transition-colors">
+          Home
+        </a>
+        <a href="#about" data-section="about"
+          class="nav-link relative z-10 px-3.5 lg:px-4 py-1.5 rounded-full text-xs lg:text-sm font-medium text-neutral-600 dark:text-neutral-300 hover:text-neutral-900 dark:hover:text-white transition-colors">
+          About
+        </a>
+        <a href="#skills" data-section="skills"
+          class="nav-link relative z-10 px-3.5 lg:px-4 py-1.5 rounded-full text-xs lg:text-sm font-medium text-neutral-600 dark:text-neutral-300 hover:text-neutral-900 dark:hover:text-white transition-colors">
+          Skills
+        </a>
+        <a href="#projects" data-section="projects"
+          class="nav-link relative z-10 px-3.5 lg:px-4 py-1.5 rounded-full text-xs lg:text-sm font-medium text-neutral-600 dark:text-neutral-300 hover:text-neutral-900 dark:hover:text-white transition-colors">
+          Projects
+        </a>
+        <a href="#lab" data-section="lab"
+          class="nav-link relative z-10 px-3.5 lg:px-4 py-1.5 rounded-full text-xs lg:text-sm font-medium text-neutral-600 dark:text-neutral-300 hover:text-neutral-900 dark:hover:text-white transition-colors">
+          Lab
+        </a>
+        <a href="#contact" data-section="contact"
+          class="nav-link relative z-10 px-3.5 lg:px-4 py-1.5 rounded-full text-xs lg:text-sm font-medium text-neutral-600 dark:text-neutral-300 hover:text-neutral-900 dark:hover:text-white transition-colors">
+          Contact
+        </a>
       </nav>
 
-      <div class="flex items-center gap-3">
-        <button id="theme-toggle"
-          class="w-10 h-10 rounded-full bg-slate-200 dark:bg-slate-800 flex items-center justify-center hover:scale-105 transition">
-          <i id="theme-icon" class="fas fa-moon"></i>
+      <!-- Right Actions -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0 relative">
+        <!-- Quick Command Palette Trigger -->
+        <button id="command-trigger" type="button" aria-label="Open quick navigation menu"
+          class="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-neutral-100 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 text-xs font-medium text-neutral-600 dark:text-neutral-300 hover:border-primary-500/50 hover:text-neutral-900 dark:hover:text-white transition">
+          <i class="fas fa-magnifying-glass text-[11px] text-primary-500"></i>
+          <span class="hidden lg:inline">Quick Jump</span>
+          <kbd class="px-1.5 py-0.5 text-[10px] font-mono rounded bg-white dark:bg-black border border-neutral-200 dark:border-neutral-800 text-neutral-500 dark:text-neutral-400">
+            Ctrl K
+          </kbd>
         </button>
 
-        <button id="mobile-menu-button"
-          class="md:hidden w-10 h-10 rounded-full bg-slate-200 dark:bg-slate-800 flex items-center justify-center text-lg">
-          <i class="fas fa-bars"></i>
+        <button id="mobile-command-trigger" type="button" aria-label="Open quick search"
+          class="sm:hidden w-9 h-9 rounded-full bg-neutral-200/80 dark:bg-neutral-900 border border-neutral-300/60 dark:border-neutral-800 flex items-center justify-center text-xs hover:text-primary-500 transition">
+          <i class="fas fa-magnifying-glass"></i>
+        </button>
+
+        <!-- Dynamic Accent Color Picker -->
+        <div class="relative">
+          <button id="accent-toggle" type="button" aria-label="Customize accent color" aria-expanded="false"
+            class="w-9 h-9 rounded-full bg-neutral-200/80 dark:bg-neutral-900 border border-neutral-300/60 dark:border-neutral-800 flex items-center justify-center hover:scale-105 transition">
+            <span class="w-3.5 h-3.5 rounded-full bg-primary-600 ring-2 ring-white dark:ring-black"></span>
+          </button>
+
+          <div id="accent-menu"
+            class="hidden absolute right-0 mt-3 w-48 p-3 rounded-2xl glass border border-neutral-200/80 dark:border-neutral-800 shadow-2xl z-50">
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-neutral-500 dark:text-neutral-400 mb-2.5 px-1">
+              Accent Theme
+            </p>
+            <div class="flex items-center justify-between gap-2 px-1">
+              <button type="button" data-accent="blue" title="Cobalt Blue" aria-label="Cobalt Blue accent"
+                class="accent-dot active w-6 h-6 rounded-full bg-blue-600 text-blue-600 transition hover:scale-110"></button>
+              <button type="button" data-accent="red" title="F1 Crimson" aria-label="F1 Crimson accent"
+                class="accent-dot w-6 h-6 rounded-full bg-red-600 text-red-600 transition hover:scale-110"></button>
+              <button type="button" data-accent="emerald" title="Cyber Emerald" aria-label="Cyber Emerald accent"
+                class="accent-dot w-6 h-6 rounded-full bg-emerald-500 text-emerald-500 transition hover:scale-110"></button>
+              <button type="button" data-accent="violet" title="Neon Violet" aria-label="Neon Violet accent"
+                class="accent-dot w-6 h-6 rounded-full bg-violet-600 text-violet-600 transition hover:scale-110"></button>
+              <button type="button" data-accent="amber" title="Pitlane Amber" aria-label="Pitlane Amber accent"
+                class="accent-dot w-6 h-6 rounded-full bg-amber-500 text-amber-500 transition hover:scale-110"></button>
+            </div>
+          </div>
+        </div>
+
+        <a href="#contact"
+          class="hidden xl:inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary-600 hover:bg-primary-700 text-white text-xs font-semibold transition shadow-sm">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-300 animate-pulse"></span>
+          Let's Talk
+        </a>
+
+        <button id="theme-toggle" type="button" aria-label="Toggle dark mode"
+          class="w-9 h-9 rounded-full bg-neutral-200/80 dark:bg-neutral-900 border border-neutral-300/60 dark:border-neutral-800 flex items-center justify-center hover:scale-105 transition">
+          <i id="theme-icon" class="fas fa-moon text-sm"></i>
+        </button>
+
+        <button id="mobile-menu-button" type="button" aria-label="Toggle mobile menu" aria-expanded="false"
+          class="md:hidden w-9 h-9 rounded-full bg-neutral-900 dark:bg-white text-white dark:text-black flex items-center justify-center text-sm transition hover:scale-105">
+          <i id="mobile-menu-icon" class="fas fa-bars"></i>
         </button>
       </div>
     </div>
 
-    <!-- Mobile Menu -->
+    <!-- Responsive Mobile Drawer -->
     <div id="mobile-menu"
-      class="hidden md:hidden px-4 sm:px-6 pb-4 opacity-0 -translate-y-5 scale-95 transition-all duration-300 ease-out">
+      class="hidden md:hidden max-w-6xl mx-auto mt-2.5 opacity-0 -translate-y-4 scale-95 transition-all duration-300 ease-out">
       <div
-        class="flex flex-col gap-3 text-sm font-medium bg-white/90 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-soft dark:shadow-darksoft">
-        <a href="#home" class="mobile-link hover:text-primary-600 transition">Home</a>
-        <a href="#about" class="mobile-link hover:text-primary-600 transition">About</a>
-        <a href="#skills" class="mobile-link hover:text-primary-600 transition">Skills</a>
-        <a href="#projects" class="mobile-link hover:text-primary-600 transition">Projects</a>
-        <a href="#contact" class="mobile-link hover:text-primary-600 transition">Contact</a>
+        class="glass border border-neutral-200/80 dark:border-neutral-800 rounded-3xl p-4 shadow-soft dark:shadow-darksoft space-y-2">
+        <div class="flex items-center justify-between px-2 pb-2.5 mb-1 border-b border-neutral-200/70 dark:border-neutral-800">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
+              Menu
+            </span>
+            <span class="text-[11px] font-mono text-neutral-400">• 6 Sections</span>
+          </div>
+          <span
+            class="inline-flex items-center gap-1.5 text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+            Available
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 gap-1.5">
+          <a href="#home" data-section="home"
+            class="mobile-link active flex items-center justify-between px-3.5 py-2.5 rounded-2xl border border-transparent text-sm font-medium transition">
+            <span class="flex items-center gap-3">
+              <span class="w-7 h-7 rounded-xl bg-neutral-100 dark:bg-neutral-900 flex items-center justify-center text-xs">
+                <i class="fas fa-house"></i>
+              </span>
+              Home
+            </span>
+            <span class="text-[11px] font-mono opacity-50">01</span>
+          </a>
+          <a href="#about" data-section="about"
+            class="mobile-link flex items-center justify-between px-3.5 py-2.5 rounded-2xl border border-transparent text-sm font-medium transition">
+            <span class="flex items-center gap-3">
+              <span class="w-7 h-7 rounded-xl bg-neutral-100 dark:bg-neutral-900 flex items-center justify-center text-xs">
+                <i class="fas fa-user"></i>
+              </span>
+              About Me
+            </span>
+            <span class="text-[11px] font-mono opacity-50">02</span>
+          </a>
+          <a href="#skills" data-section="skills"
+            class="mobile-link flex items-center justify-between px-3.5 py-2.5 rounded-2xl border border-transparent text-sm font-medium transition">
+            <span class="flex items-center gap-3">
+              <span class="w-7 h-7 rounded-xl bg-neutral-100 dark:bg-neutral-900 flex items-center justify-center text-xs">
+                <i class="fas fa-layer-group"></i>
+              </span>
+              My Skills
+            </span>
+            <span class="text-[11px] font-mono opacity-50">03</span>
+          </a>
+          <a href="#projects" data-section="projects"
+            class="mobile-link flex items-center justify-between px-3.5 py-2.5 rounded-2xl border border-transparent text-sm font-medium transition">
+            <span class="flex items-center gap-3">
+              <span class="w-7 h-7 rounded-xl bg-neutral-100 dark:bg-neutral-900 flex items-center justify-center text-xs">
+                <i class="fas fa-folder-open"></i>
+              </span>
+              Projects
+            </span>
+            <span class="text-[11px] font-mono opacity-50">04</span>
+          </a>
+          <a href="#lab" data-section="lab"
+            class="mobile-link flex items-center justify-between px-3.5 py-2.5 rounded-2xl border border-transparent text-sm font-medium transition">
+            <span class="flex items-center gap-3">
+              <span class="w-7 h-7 rounded-xl bg-neutral-100 dark:bg-neutral-900 flex items-center justify-center text-xs">
+                <i class="fas fa-flask"></i>
+              </span>
+              Interactive Lab
+            </span>
+            <span class="text-[11px] font-mono opacity-50">05</span>
+          </a>
+          <a href="#contact" data-section="contact"
+            class="mobile-link flex items-center justify-between px-3.5 py-2.5 rounded-2xl border border-transparent text-sm font-medium transition">
+            <span class="flex items-center gap-3">
+              <span class="w-7 h-7 rounded-xl bg-neutral-100 dark:bg-neutral-900 flex items-center justify-center text-xs">
+                <i class="fas fa-paper-plane"></i>
+              </span>
+              Contact
+            </span>
+            <span class="text-[11px] font-mono opacity-50">06</span>
+          </a>
+        </div>
+
+        <div class="pt-2.5 mt-1 border-t border-neutral-200/70 dark:border-neutral-800 flex items-center justify-between px-1">
+          <div class="flex items-center gap-2">
+            <a href="https://github.com/yusufajaa13" target="_blank" rel="noopener noreferrer" aria-label="GitHub"
+              class="w-9 h-9 rounded-xl bg-neutral-100 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 flex items-center justify-center text-sm hover:text-primary-500 transition">
+              <i class="fab fa-github"></i>
+            </a>
+            <a href="https://www.linkedin.com/in/moch-yusuf-firdaus-196039378" target="_blank" rel="noopener noreferrer"
+              aria-label="LinkedIn"
+              class="w-9 h-9 rounded-xl bg-neutral-100 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 flex items-center justify-center text-sm hover:text-primary-500 transition">
+              <i class="fab fa-linkedin-in"></i>
+            </a>
+            <a href="https://www.instagram.com/ysfajaa12_/" target="_blank" rel="noopener noreferrer"
+              aria-label="Instagram"
+              class="w-9 h-9 rounded-xl bg-neutral-100 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 flex items-center justify-center text-sm hover:text-primary-500 transition">
+              <i class="fab fa-instagram"></i>
+            </a>
+          </div>
+          <a href="#contact"
+            class="mobile-link px-4 py-2 rounded-xl bg-primary-600 text-white text-xs font-semibold hover:bg-primary-700 transition">
+            Let's Talk
+          </a>
+        </div>
       </div>
     </div>
   </header>
 
-  <!-- Hero -->
-  <section id="home" class="min-h-screen flex items-center pt-28">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-      <div class="grid lg:grid-cols-2 gap-14 items-center">
+  <!-- Hero (Dynamic Spotlight, Typing Role, 3D Tilt Showcase & Live Status Terminal) -->
+  <section id="home" class="relative min-h-screen flex items-center pt-28 pb-16 bg-grid-pattern overflow-hidden">
+    <!-- Ambient Glows & Interactive Spotlight -->
+    <div id="hero-spotlight"
+      class="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 z-0"
+      style="background: radial-gradient(520px circle at 50% 50%, rgba(37, 99, 235, 0.14), transparent 70%);">
+    </div>
+    <div class="pointer-events-none absolute -top-28 -left-24 w-80 h-80 rounded-full bg-primary-600/15 blur-3xl"></div>
+    <div class="pointer-events-none absolute -bottom-28 -right-24 w-96 h-96 rounded-full bg-cyan-500/10 blur-3xl"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10">
+      <div class="grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
 
         <!-- Left -->
-        <div class="reveal order-2 lg:order-1">
-          <p
-            class="inline-block px-4 py-2 rounded-full bg-primary-100 text-primary-700 dark:bg-primary-900/40 dark:text-primary-300 text-sm font-medium mb-4">
-            Backend Developer Student
-          </p>
-
-          <div class="flex flex-wrap items-center gap-3 mb-6">
+        <div class="lg:col-span-7 reveal order-2 lg:order-1">
+          <div class="flex flex-wrap items-center gap-2.5 mb-5">
             <span
-              class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300 text-sm font-medium">
-              <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-              Available for learning & collaboration
+              class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/25 text-xs sm:text-sm font-medium">
+              <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+              Available for learning &amp; collaboration
             </span>
             <span
-              class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 text-sm font-medium">
-              PHP • MySQL • Laravel • Python
+              class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/80 dark:bg-neutral-950 text-neutral-700 dark:text-neutral-300 border border-neutral-200 dark:border-neutral-800 text-xs sm:text-sm font-mono">
+              <i class="fas fa-location-dot text-primary-500 text-xs"></i>
+              West Java, ID
             </span>
           </div>
 
-          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black leading-tight tracking-tight mb-6">
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black leading-[1.08] tracking-tight mb-4">
             Hi, I'm <span class="gradient-text">Moch Yusuf Firdaus</span>
           </h1>
 
-          <p class="text-base sm:text-lg lg:text-xl text-slate-600 dark:text-slate-300 max-w-2xl mb-8 leading-relaxed">
-            I am a software engineering student who is passionate about building clean, structured, and functional web
-            applications with a strong interest in backend development.
+          <!-- Dynamic Typing Role Line -->
+          <div class="flex items-center gap-2.5 text-lg sm:text-2xl font-bold text-neutral-800 dark:text-neutral-200 mb-6 min-h-[2.25rem]">
+            <span class="text-primary-500 font-mono text-base sm:text-lg">&gt;_</span>
+            <span id="hero-typing" class="font-semibold">Backend Developer Student</span><span class="typing-cursor text-primary-500" aria-hidden="true"></span>
+          </div>
+
+          <p class="text-base sm:text-lg text-neutral-600 dark:text-neutral-300 max-w-2xl mb-7 leading-relaxed">
+            I am a software engineering student passionate about building clean, structured, and functional web
+            applications—focused on reliable backend architecture, databases, and purposeful automation.
           </p>
 
-          <div class="flex flex-wrap gap-4">
+          <!-- Interactive Tech Stack Pills -->
+          <div class="flex flex-wrap items-center gap-2 mb-8">
+            <span class="px-3 py-1.5 rounded-xl bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 text-xs font-semibold flex items-center gap-1.5 shadow-sm">
+              <i class="fab fa-php text-indigo-500 text-sm"></i> PHP
+            </span>
+            <span class="px-3 py-1.5 rounded-xl bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 text-xs font-semibold flex items-center gap-1.5 shadow-sm">
+              <i class="fas fa-database text-cyan-500 text-xs"></i> MySQL
+            </span>
+            <span class="px-3 py-1.5 rounded-xl bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 text-xs font-semibold flex items-center gap-1.5 shadow-sm">
+              <i class="fab fa-laravel text-red-500 text-sm"></i> Laravel
+            </span>
+            <span class="px-3 py-1.5 rounded-xl bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 text-xs font-semibold flex items-center gap-1.5 shadow-sm">
+              <i class="fab fa-python text-amber-500 text-sm"></i> Python
+            </span>
+          </div>
+
+          <!-- CTA Buttons -->
+          <div class="flex flex-wrap items-center gap-3.5">
             <a href="#projects"
-              class="px-6 py-3 rounded-2xl bg-primary-600 text-white font-semibold shadow-lg hover:bg-primary-700 transition">
-              View Projects
+              class="group inline-flex items-center gap-2.5 px-6 py-3.5 rounded-2xl bg-primary-600 text-white font-semibold shadow-lg shadow-primary-600/20 hover:bg-primary-700 transition">
+              <span>Explore Projects</span>
+              <i class="fas fa-arrow-right text-xs transition-transform group-hover:translate-x-1"></i>
             </a>
             <a href="#contact"
-              class="px-6 py-3 rounded-2xl border border-slate-300 dark:border-slate-700 font-semibold hover:bg-slate-100 dark:hover:bg-slate-900 transition">
-              Contact Me
+              class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-2xl border border-neutral-300 dark:border-neutral-800 bg-white/80 dark:bg-neutral-950 font-semibold hover:bg-neutral-100 dark:hover:bg-neutral-900 transition">
+              <i class="fas fa-paper-plane text-xs text-primary-500"></i>
+              <span>Get In Touch</span>
+            </a>
+            <a href="https://github.com/yusufajaa13" target="_blank" rel="noopener noreferrer" aria-label="GitHub Profile"
+              class="w-12 h-12 rounded-2xl border border-neutral-300 dark:border-neutral-800 bg-white/80 dark:bg-neutral-950 flex items-center justify-center hover:border-primary-500/60 hover:text-primary-500 transition">
+              <i class="fab fa-github text-lg"></i>
             </a>
           </div>
 
-          <div class="grid grid-cols-3 gap-6 mt-10 max-w-lg">
+          <!-- Dynamic Stat Counters -->
+          <div class="grid grid-cols-3 gap-3 sm:gap-5 mt-10 max-w-lg">
             <div
-              class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-soft dark:shadow-darksoft text-center">
-              <p class="text-2xl font-black text-slate-900 dark:text-white">4+</p>
-              <span class="text-sm text-slate-600 dark:text-slate-400">Projects</span>
+              class="bento-card p-4 rounded-2xl bg-white/90 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 shadow-soft dark:shadow-darksoft">
+              <p class="text-2xl sm:text-3xl font-black text-neutral-900 dark:text-white">
+                <span class="hero-counter" data-target="4" data-suffix="+">4+</span>
+              </p>
+              <span class="text-xs sm:text-sm text-neutral-500 dark:text-neutral-400">Projects Built</span>
             </div>
             <div
-              class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-soft dark:shadow-darksoft text-center">
-              <p class="text-2xl font-black text-slate-900 dark:text-white">5+</p>
-              <span class="text-sm text-slate-600 dark:text-slate-400">Skills</span>
+              class="bento-card p-4 rounded-2xl bg-white/90 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 shadow-soft dark:shadow-darksoft">
+              <p class="text-2xl sm:text-3xl font-black text-neutral-900 dark:text-white">
+                <span class="hero-counter" data-target="5" data-suffix="+">5+</span>
+              </p>
+              <span class="text-xs sm:text-sm text-neutral-500 dark:text-neutral-400">Core Skills</span>
             </div>
             <div
-              class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-soft dark:shadow-darksoft text-center">
-              <p class="text-2xl font-black text-slate-900 dark:text-white">100%</p>
-              <span class="text-sm text-slate-600 dark:text-slate-400">Learning</span>
+              class="bento-card p-4 rounded-2xl bg-white/90 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 shadow-soft dark:shadow-darksoft">
+              <p class="text-2xl sm:text-3xl font-black text-primary-600 dark:text-primary-400">
+                <span class="hero-counter" data-target="100" data-suffix="%">100%</span>
+              </p>
+              <span class="text-xs sm:text-sm text-neutral-500 dark:text-neutral-400">Growth Mindset</span>
             </div>
           </div>
         </div>
 
-        <!-- Right -->
-        <div class="flex justify-center reveal order-1 lg:order-2">
-          <div class="relative">
+        <!-- Right Interactive Visual Frame -->
+        <div class="lg:col-span-5 flex justify-center reveal order-1 lg:order-2">
+          <div id="hero-visual-card" class="relative w-full max-w-sm sm:max-w-md">
             <div
-              class="absolute inset-0 bg-gradient-to-tr from-primary-500 to-blue-300 blur-3xl opacity-20 rounded-full">
+              class="absolute -inset-3 bg-gradient-to-tr from-primary-600/30 via-cyan-400/15 to-transparent blur-2xl rounded-full">
             </div>
 
-            <img src="image/2049893.jpg" alt="Moch Yusuf Firdaus"
-              class="relative w-64 h-64 sm:w-72 sm:h-72 lg:w-96 lg:h-96 object-cover rounded-3xl border border-white/60 dark:border-slate-800 shadow-2xl" />
-
+            <!-- Main Glass Showcase Frame -->
             <div
-              class="absolute -bottom-5 -left-5 hidden sm:flex items-center gap-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl px-4 py-3 shadow-soft dark:shadow-darksoft">
+              class="relative p-3 rounded-[2rem] bg-white/80 dark:bg-neutral-950/90 border border-neutral-200/80 dark:border-neutral-800 shadow-2xl backdrop-blur-xl">
+              <div class="relative overflow-hidden rounded-[1.45rem]">
+                <img src="image/2049893.jpg" alt="Moch Yusuf Firdaus"
+                  class="w-full h-72 sm:h-80 lg:h-[23rem] object-cover" />
+                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+
+                <!-- Bottom Overlay Terminal Pill inside Photo -->
+                <div
+                  class="absolute bottom-3.5 left-3.5 right-3.5 rounded-2xl bg-black/75 backdrop-blur-md border border-white/15 px-4 py-2.5 flex items-center justify-between gap-2 text-white">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
+                    <span class="font-mono text-xs truncate text-neutral-200">
+                      $ status: <span class="text-emerald-400">200 OK</span> • backend.dev
+                    </span>
+                  </div>
+                  <span class="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-md bg-white/10 text-neutral-300 shrink-0">
+                    RPL 11
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Floating Badge: Backend Focused -->
+            <div
+              class="float-badge absolute -bottom-5 -left-4 hidden sm:flex items-center gap-3 bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-2xl px-4 py-3 shadow-soft dark:shadow-darksoft">
               <div
-                class="w-11 h-11 rounded-xl bg-primary-100 dark:bg-primary-900/30 flex items-center justify-center text-primary-600">
+                class="w-10 h-10 rounded-xl bg-primary-500/10 flex items-center justify-center text-primary-600 dark:text-primary-400">
                 <i class="fas fa-server"></i>
               </div>
               <div>
                 <p class="text-sm font-semibold">Backend Focused</p>
-                <p class="text-xs text-slate-500 dark:text-slate-400">Structured & Clean Logic</p>
+                <p class="text-xs text-neutral-500 dark:text-neutral-400">Structured &amp; Clean Logic</p>
               </div>
             </div>
 
+            <!-- Floating Badge: Always Learning -->
             <div
-              class="absolute -top-5 -right-5 hidden sm:flex items-center gap-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl px-4 py-3 shadow-soft dark:shadow-darksoft">
+              class="float-badge-reverse absolute -top-5 -right-4 hidden sm:flex items-center gap-3 bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-2xl px-4 py-3 shadow-soft dark:shadow-darksoft">
               <div
-                class="w-11 h-11 rounded-xl bg-emerald-100 dark:bg-emerald-900/30 flex items-center justify-center text-emerald-600">
+                class="w-10 h-10 rounded-xl bg-emerald-500/10 flex items-center justify-center text-emerald-600 dark:text-emerald-400">
                 <i class="fas fa-code"></i>
               </div>
               <div>
                 <p class="text-sm font-semibold">Always Learning</p>
-                <p class="text-xs text-slate-500 dark:text-slate-400">Student Developer</p>
+                <p class="text-xs text-neutral-500 dark:text-neutral-400">Student Developer</p>
               </div>
             </div>
           </div>
         </div>
 
       </div>
+
+      <!-- Scroll Hint -->
+      <div class="hidden lg:flex justify-center mt-12">
+        <a href="#about"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-neutral-200 dark:border-neutral-800 bg-white/70 dark:bg-neutral-950/70 text-xs font-medium text-neutral-500 dark:text-neutral-400 hover:text-primary-500 hover:border-primary-500/40 transition">
+          <span>Scroll to explore</span>
+          <i class="fas fa-chevron-down text-[10px] animate-bounce"></i>
+        </a>
+      </div>
     </div>
   </section>
 
-  <!-- About -->
-  <section id="about" class="py-16 sm:py-20 lg:py-24 bg-white dark:bg-slate-900">
+  <!-- Infinite Smooth Tech Stack Marquee -->
+  <div class="marquee-wrapper overflow-hidden border-y border-neutral-200/80 dark:border-neutral-900 bg-white/80 dark:bg-neutral-950 py-3.5">
+    <div class="marquee-track items-center gap-6 text-xs sm:text-sm font-semibold text-neutral-600 dark:text-neutral-400">
+      <div class="flex items-center gap-6 pr-6">
+        <span class="inline-flex items-center gap-2"><i class="fab fa-php text-indigo-500"></i> PHP Backend</span>
+        <span class="text-primary-500">•</span>
+        <span class="inline-flex items-center gap-2"><i class="fab fa-laravel text-red-500"></i> Laravel Framework</span>
+        <span class="text-primary-500">•</span>
+        <span class="inline-flex items-center gap-2"><i class="fas fa-database text-cyan-500"></i> MySQL Database</span>
+        <span class="text-primary-500">•</span>
+        <span class="inline-flex items-center gap-2"><i class="fab fa-python text-amber-500"></i> Python &amp; PyQt6</span>
+        <span class="text-primary-500">•</span>
+        <span class="inline-flex items-center gap-2"><i class="fab fa-js text-yellow-500"></i> JavaScript ES6+</span>
+        <span class="text-primary-500">•</span>
+        <span class="inline-flex items-center gap-2"><i class="fas fa-wind text-sky-500"></i> Tailwind CSS</span>
+        <span class="text-primary-500">•</span>
+        <span class="inline-flex items-center gap-2"><i class="fab fa-git-alt text-orange-500"></i> Git &amp; GitHub</span>
+        <span class="text-primary-500">•</span>
+        <span class="inline-flex items-center gap-2"><i class="fas fa-flag-checkered text-primary-500"></i> F1 Engineering Mindset</span>
+        <span class="text-primary-500">•</span>
+      </div>
+      <div class="flex items-center gap-6 pr-6" aria-hidden="true">
+        <span class="inline-flex items-center gap-2"><i class="fab fa-php text-indigo-500"></i> PHP Backend</span>
+        <span class="text-primary-500">•</span>
+        <span class="inline-flex items-center gap-2"><i class="fab fa-laravel text-red-500"></i> Laravel Framework</span>
+        <span class="text-primary-500">•</span>
+        <span class="inline-flex items-center gap-2"><i class="fas fa-database text-cyan-500"></i> MySQL Database</span>
+        <span class="text-primary-500">•</span>
+        <span class="inline-flex items-center gap-2"><i class="fab fa-python text-amber-500"></i> Python &amp; PyQt6</span>
+        <span class="text-primary-500">•</span>
+        <span class="inline-flex items-center gap-2"><i class="fab fa-js text-yellow-500"></i> JavaScript ES6+</span>
+        <span class="text-primary-500">•</span>
+        <span class="inline-flex items-center gap-2"><i class="fas fa-wind text-sky-500"></i> Tailwind CSS</span>
+        <span class="text-primary-500">•</span>
+        <span class="inline-flex items-center gap-2"><i class="fab fa-git-alt text-orange-500"></i> Git &amp; GitHub</span>
+        <span class="text-primary-500">•</span>
+        <span class="inline-flex items-center gap-2"><i class="fas fa-flag-checkered text-primary-500"></i> F1 Engineering Mindset</span>
+        <span class="text-primary-500">•</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- About Me (Interactive Bento Grid + Story Tabs) -->
+  <section id="about" class="py-16 sm:py-20 lg:py-24 bg-white dark:bg-neutral-950 border-y border-neutral-200/70 dark:border-neutral-900">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center mb-16 reveal">
+      <div class="text-center mb-14 reveal">
+        <span
+          class="inline-block px-3.5 py-1 rounded-full text-xs font-semibold uppercase tracking-widest bg-neutral-100 dark:bg-neutral-900 text-primary-600 dark:text-primary-400 border border-neutral-200 dark:border-neutral-800 mb-3">
+          Profile & Story
+        </span>
         <h2 class="section-title text-3xl md:text-4xl font-bold">About Me</h2>
-        <p class="mt-4 text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">
-          A brief introduction about who I am and what I’m currently focusing on.
+        <p class="mt-4 text-neutral-600 dark:text-neutral-400 max-w-2xl mx-auto">
+          A brief introduction about who I am, my backend journey, and what inspires me outside of code.
         </p>
       </div>
 
-      <div class="grid lg:grid-cols-2 gap-12 items-center">
-        <div class="reveal">
-          <img src="image/yusuflulus.jpg" alt="Yusuf"
-            class="w-full max-w-md mx-auto rounded-3xl shadow-soft dark:shadow-darksoft object-cover border border-slate-200 dark:border-slate-800" />
-        </div>
+      <div class="grid lg:grid-cols-12 gap-6 items-stretch">
 
-        <div class="reveal">
-          <h3 class="text-2xl font-bold mb-6">Who am I?</h3>
-          <p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-5">
-            Hello! My name is Moch Yusuf Firdaus. I am a Grade 11 Software Engineering student at SMK Plus Pelita
-            Nusantara.
-          </p>
-          <p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-5">
-            I have a strong interest in technology, web development, and backend systems. I enjoy learning how
-            applications work
-            behind the scenes and continuously improving my coding skills through personal projects.
+        <!-- Left Bento Column: Photo + Terminal Bio -->
+        <div class="lg:col-span-5 flex flex-col gap-6 reveal">
+          <div
+            class="bento-card relative overflow-hidden rounded-3xl border border-neutral-200 dark:border-neutral-800 bg-neutral-100 dark:bg-black shadow-soft dark:shadow-darksoft group">
+            <img src="image/yusuflulus.jpg" alt="Moch Yusuf Firdaus"
+              class="w-full h-72 sm:h-80 object-cover transition duration-500 group-hover:scale-105" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent"></div>
+            <div class="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-3">
+              <div>
+                <p class="text-xs uppercase tracking-widest text-primary-400 font-semibold">SMK Plus Pelita Nusantara</p>
+                <h3 class="text-lg font-bold text-white">Moch Yusuf Firdaus</h3>
+              </div>
+              <span
+                class="px-3 py-1 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-white text-xs font-medium shrink-0">
+                Grade 12 • RPL
+              </span>
+            </div>
+          </div>
 
-            In addition, I am also very passionate about the automotive world. If I had not chosen Software Engineering,
-            I would have wanted to study Mechanical Engineering because I enjoy learning about engines, vehicles, and
-            automotive
-            technology. I am also a big fan of Formula One (F1), which inspires me through its innovation, engineering,
-            and
-            teamwork.
-          </p>
-          <p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-8">
-            My goal is to become a skilled backend developer who can build reliable, scalable, and meaningful digital
-            solutions.
-          </p>
+          <!-- Interactive JSON Profile + Developer CLI Terminal -->
+          <div
+            class="bento-card rounded-3xl border border-neutral-200 dark:border-neutral-800 bg-neutral-900 dark:bg-black text-neutral-100 p-5 shadow-soft dark:shadow-darksoft font-mono text-xs sm:text-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-neutral-800">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-red-500"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                <span class="ml-2 text-xs text-neutral-400">yusuf-cli</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button type="button" data-cli-mode="json"
+                  class="cli-mode-btn active px-2.5 py-1 rounded-full text-[11px] font-semibold border border-neutral-700 transition">
+                  profile.json
+                </button>
+                <button type="button" data-cli-mode="terminal"
+                  class="cli-mode-btn px-2.5 py-1 rounded-full text-[11px] font-semibold border border-neutral-700 text-neutral-400 hover:text-white transition">
+                  &gt;_ Terminal
+                </button>
+              </div>
+            </div>
 
-          <div class="grid sm:grid-cols-2 gap-4">
-            <div
-              class="info-card p-4 rounded-2xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
-              <p class="font-semibold">Location</p>
-              <p class="text-slate-600 dark:text-slate-400">West Java, Indonesia</p>
+            <!-- JSON View -->
+            <div id="cli-view-json" class="tab-fade">
+              <pre class="overflow-x-auto leading-relaxed text-neutral-300"><code>{
+  <span class="text-primary-400">"name"</span>: <span class="text-emerald-400">"Moch Yusuf Firdaus"</span>,
+  <span class="text-primary-400">"role"</span>: <span class="text-emerald-400">"Backend Developer Student"</span>,
+  <span class="text-primary-400">"interests"</span>: [<span class="text-amber-300">"Backend"</span>, <span class="text-amber-300">"Automotive"</span>, <span class="text-amber-300">"F1"</span>],
+  <span class="text-primary-400">"goal"</span>: <span class="text-emerald-400">"Reliable &amp; scalable systems"</span>
+}</code></pre>
             </div>
-            <div
-              class="info-card p-4 rounded-2xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
-              <p class="font-semibold">Focus</p>
-              <p class="text-slate-600 dark:text-slate-400">Backend Development</p>
-            </div>
-            <div
-              class="info-card p-4 rounded-2xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
-              <p class="font-semibold">Languages</p>
-              <p class="text-slate-600 dark:text-slate-400">Indonesian, English</p>
-            </div>
-            <div
-              class="info-card p-4 rounded-2xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
-              <p class="font-semibold">Education</p>
-              <p class="text-slate-600 dark:text-slate-400">Software Engineering</p>
+
+            <!-- Interactive CLI Terminal View -->
+            <div id="cli-view-terminal" class="hidden tab-fade space-y-3">
+              <div id="cli-output" class="h-32 overflow-y-auto space-y-1.5 text-xs leading-relaxed text-neutral-300 pr-1">
+                <p class="text-emerald-400">Welcome to yusuf-cli v1.0! Type <span class="text-white font-semibold">help</span> or tap a command below.</p>
+              </div>
+
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" data-cli-cmd="whoami" class="cli-cmd-btn px-2 py-0.5 rounded-md bg-neutral-800 hover:bg-neutral-700 text-[11px] text-neutral-200 transition">whoami</button>
+                <button type="button" data-cli-cmd="stack" class="cli-cmd-btn px-2 py-0.5 rounded-md bg-neutral-800 hover:bg-neutral-700 text-[11px] text-neutral-200 transition">stack</button>
+                <button type="button" data-cli-cmd="f1" class="cli-cmd-btn px-2 py-0.5 rounded-md bg-neutral-800 hover:bg-neutral-700 text-[11px] text-neutral-200 transition">f1</button>
+                <button type="button" data-cli-cmd="projects" class="cli-cmd-btn px-2 py-0.5 rounded-md bg-neutral-800 hover:bg-neutral-700 text-[11px] text-neutral-200 transition">projects</button>
+                <button type="button" data-cli-cmd="clear" class="cli-cmd-btn px-2 py-0.5 rounded-md bg-neutral-800 hover:bg-neutral-700 text-[11px] text-neutral-400 transition">clear</button>
+              </div>
+
+              <form id="cli-form" class="flex items-center gap-2 pt-2 border-t border-neutral-800">
+                <span class="text-primary-400 font-bold">$</span>
+                <input id="cli-input" type="text" autocomplete="off" placeholder="Type a command (help, whoami, stack, f1)..."
+                  class="w-full bg-transparent text-xs text-white outline-none placeholder-neutral-500">
+              </form>
             </div>
           </div>
         </div>
+
+        <!-- Right Bento Column: Interactive Tabs + Info Tiles -->
+        <div class="lg:col-span-7 flex flex-col gap-6 reveal">
+
+          <!-- Interactive Tabbed Story Card -->
+          <div
+            class="flex-1 rounded-3xl border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-black p-6 sm:p-8 shadow-soft dark:shadow-darksoft flex flex-col justify-between">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+                <h3 class="text-2xl font-bold">Get to Know Me</h3>
+                <div class="flex flex-wrap gap-2" role="tablist" aria-label="About me tabs">
+                  <button type="button" data-about-tab="who"
+                    class="about-tab-btn active px-3.5 py-1.5 rounded-full text-xs font-semibold border border-neutral-300 dark:border-neutral-800 transition">
+                    <i class="fas fa-user mr-1.5"></i>Who Am I
+                  </button>
+                  <button type="button" data-about-tab="tech"
+                    class="about-tab-btn px-3.5 py-1.5 rounded-full text-xs font-semibold border border-neutral-300 dark:border-neutral-800 text-neutral-600 dark:text-neutral-300 hover:border-neutral-500 transition">
+                    <i class="fas fa-terminal mr-1.5"></i>Tech Focus
+                  </button>
+                  <button type="button" data-about-tab="beyond"
+                    class="about-tab-btn px-3.5 py-1.5 rounded-full text-xs font-semibold border border-neutral-300 dark:border-neutral-800 text-neutral-600 dark:text-neutral-300 hover:border-neutral-500 transition">
+                    <i class="fas fa-flag-checkered mr-1.5"></i>F1 &amp; Auto
+                  </button>
+                </div>
+              </div>
+
+              <!-- Tab Panels -->
+              <div id="about-panel-who" class="about-tab-panel tab-fade space-y-4">
+                <p class="text-neutral-600 dark:text-neutral-300 leading-relaxed">
+                  Hello! My name is <span class="font-semibold text-neutral-900 dark:text-white">Moch Yusuf Firdaus</span>.
+                  I am a Grade 12 Software Engineering student at <span class="font-semibold text-neutral-900 dark:text-white">SMK Plus Pelita Nusantara</span>.
+                </p>
+                <p class="text-neutral-600 dark:text-neutral-300 leading-relaxed">
+                  My goal is to become a skilled backend developer who can build reliable, scalable, and meaningful
+                  digital solutions through continuous practice and hands-on projects.
+                </p>
+                <div class="pt-2 flex flex-wrap gap-2">
+                  <span class="px-3 py-1 rounded-full text-xs font-medium bg-primary-500/10 text-primary-600 dark:text-primary-400">
+                    Clean Architecture
+                  </span>
+                  <span class="px-3 py-1 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+                    Project-Based Learner
+                  </span>
+                </div>
+              </div>
+
+              <div id="about-panel-tech" class="about-tab-panel hidden space-y-4">
+                <p class="text-neutral-600 dark:text-neutral-300 leading-relaxed">
+                  I have a strong interest in technology, web development, and backend systems. I enjoy learning how
+                  applications work behind the scenes—from database structure to server-side logic—and continuously
+                  improving my coding skills through personal projects.
+                </p>
+                <div class="grid sm:grid-cols-2 gap-3 pt-1">
+                  <div class="p-3.5 rounded-2xl bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800">
+                    <p class="text-xs font-semibold text-primary-600 dark:text-primary-400 uppercase mb-1">Core Interest</p>
+                    <p class="text-sm font-medium">APIs, Databases &amp; App Logic</p>
+                  </div>
+                  <div class="p-3.5 rounded-2xl bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800">
+                    <p class="text-xs font-semibold text-primary-600 dark:text-primary-400 uppercase mb-1">Current Stack</p>
+                    <p class="text-sm font-medium">PHP, MySQL, Laravel, Python</p>
+                  </div>
+                </div>
+              </div>
+
+              <div id="about-panel-beyond" class="about-tab-panel hidden space-y-4">
+                <p class="text-neutral-600 dark:text-neutral-300 leading-relaxed">
+                  In addition to coding, I am very passionate about the automotive world. If I had not chosen Software
+                  Engineering, I would have wanted to study Mechanical Engineering because I enjoy learning about engines,
+                  vehicles, and automotive technology.
+                </p>
+                <p class="text-neutral-600 dark:text-neutral-300 leading-relaxed">
+                  I am also a big fan of <span class="font-semibold text-neutral-900 dark:text-white">Formula One (F1)</span>,
+                  which inspires me through its relentless innovation, precision engineering, and teamwork.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4 Bento Info Tiles -->
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div
+              class="info-card p-4 rounded-2xl bg-neutral-50 dark:bg-black border border-neutral-200 dark:border-neutral-800 flex items-center gap-4">
+              <div class="w-11 h-11 rounded-xl bg-primary-500/10 text-primary-600 dark:text-primary-400 flex items-center justify-center shrink-0">
+                <i class="fas fa-location-dot"></i>
+              </div>
+              <div>
+                <p class="text-xs uppercase tracking-wider text-neutral-500 dark:text-neutral-400 font-semibold">Location</p>
+                <p class="font-semibold text-neutral-900 dark:text-white">West Java, Indonesia</p>
+              </div>
+            </div>
+
+            <div
+              class="info-card p-4 rounded-2xl bg-neutral-50 dark:bg-black border border-neutral-200 dark:border-neutral-800 flex items-center gap-4">
+              <div class="w-11 h-11 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+                <i class="fas fa-server"></i>
+              </div>
+              <div>
+                <p class="text-xs uppercase tracking-wider text-neutral-500 dark:text-neutral-400 font-semibold">Focus</p>
+                <p class="font-semibold text-neutral-900 dark:text-white">Backend Development</p>
+              </div>
+            </div>
+
+            <div
+              class="info-card p-4 rounded-2xl bg-neutral-50 dark:bg-black border border-neutral-200 dark:border-neutral-800 flex items-center gap-4">
+              <div class="w-11 h-11 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
+                <i class="fas fa-language"></i>
+              </div>
+              <div>
+                <p class="text-xs uppercase tracking-wider text-neutral-500 dark:text-neutral-400 font-semibold">Languages</p>
+                <p class="font-semibold text-neutral-900 dark:text-white">Indonesian, English</p>
+              </div>
+            </div>
+
+            <div
+              class="info-card p-4 rounded-2xl bg-neutral-50 dark:bg-black border border-neutral-200 dark:border-neutral-800 flex items-center gap-4">
+              <div class="w-11 h-11 rounded-xl bg-violet-500/10 text-violet-600 dark:text-violet-400 flex items-center justify-center shrink-0">
+                <i class="fas fa-graduation-cap"></i>
+              </div>
+              <div>
+                <p class="text-xs uppercase tracking-wider text-neutral-500 dark:text-neutral-400 font-semibold">Education</p>
+                <p class="font-semibold text-neutral-900 dark:text-white">Software Engineering</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- Skills -->
-  <section id="skills" class="py-16 sm:py-20 lg:py-24">
+  <!-- Skills (Interactive Filter + Progress Matrix + Highlights) -->
+  <section id="skills" class="py-16 sm:py-20 lg:py-24 bg-grid-pattern">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center mb-16 reveal">
+      <div class="text-center mb-10 reveal">
+        <span
+          class="inline-block px-3.5 py-1 rounded-full text-xs font-semibold uppercase tracking-widest bg-white dark:bg-neutral-950 text-primary-600 dark:text-primary-400 border border-neutral-200 dark:border-neutral-800 mb-3">
+          Capabilities &amp; Stack
+        </span>
         <h2 class="section-title text-3xl md:text-4xl font-bold">My Skills</h2>
-        <p class="mt-4 text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">
-          Technologies and tools I use while learning and building projects.
+        <p class="mt-4 text-neutral-600 dark:text-neutral-400 max-w-2xl mx-auto">
+          Technologies, workflow tools, and strengths I use while learning and building projects.
         </p>
       </div>
 
-      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+      <!-- Skill Filter Pills -->
+      <div class="flex flex-wrap justify-center gap-2.5 mb-12 reveal" role="group" aria-label="Filter skills">
+        <button type="button" data-skill-filter="all"
+          class="skill-filter-btn active px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border border-neutral-300 dark:border-neutral-800 transition">
+          All Skills
+        </button>
+        <button type="button" data-skill-filter="backend"
+          class="skill-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border border-neutral-300 dark:border-neutral-800 bg-white dark:bg-neutral-950 text-neutral-600 dark:text-neutral-300 hover:border-neutral-500 transition">
+          Backend
+        </button>
+        <button type="button" data-skill-filter="frontend"
+          class="skill-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border border-neutral-300 dark:border-neutral-800 bg-white dark:bg-neutral-950 text-neutral-600 dark:text-neutral-300 hover:border-neutral-500 transition">
+          Frontend
+        </button>
+        <button type="button" data-skill-filter="tools"
+          class="skill-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border border-neutral-300 dark:border-neutral-800 bg-white dark:bg-neutral-950 text-neutral-600 dark:text-neutral-300 hover:border-neutral-500 transition">
+          Tools
+        </button>
+        <button type="button" data-skill-filter="soft"
+          class="skill-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border border-neutral-300 dark:border-neutral-800 bg-white dark:bg-neutral-950 text-neutral-600 dark:text-neutral-300 hover:border-neutral-500 transition">
+          Soft Skills
+        </button>
+      </div>
 
-        <div
-          class="skill-card reveal bg-white/90 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 p-6 rounded-3xl shadow-soft dark:shadow-darksoft hover:shadow-xl transition duration-300">
-          <i class="fas fa-code text-3xl text-primary-600 mb-4"></i>
-          <h3 class="text-xl font-bold mb-4">Frontend</h3>
-          <ul class="space-y-2 text-slate-600 dark:text-slate-300">
-            <li>HTML5</li>
-            <li>CSS3</li>
-            <li>Tailwind CSS</li>
-            <li>JavaScript</li>
-          </ul>
+      <!-- Dynamic Skill Matrix -->
+      <div id="skills-grid" class="grid md:grid-cols-2 gap-6 lg:gap-8">
+
+        <!-- Backend (Featured Focus) -->
+        <div data-skill-category="backend"
+          class="skill-card reveal relative overflow-hidden bg-white dark:bg-neutral-950 border border-primary-500/40 dark:border-primary-500/30 p-6 sm:p-7 rounded-3xl shadow-soft dark:shadow-darksoft">
+          <div class="flex items-start justify-between gap-4 mb-6">
+            <div class="flex items-center gap-3.5">
+              <div class="w-12 h-12 rounded-2xl bg-primary-500/10 text-primary-600 dark:text-primary-400 flex items-center justify-center text-xl">
+                <i class="fas fa-server"></i>
+              </div>
+              <div>
+                <h3 class="text-xl font-bold">Backend</h3>
+                <p class="text-xs text-neutral-500 dark:text-neutral-400">Server-side logic &amp; databases</p>
+              </div>
+            </div>
+            <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-primary-500/15 text-primary-600 dark:text-primary-400">
+              Primary Focus
+            </span>
+          </div>
+
+          <div class="space-y-4">
+            <div>
+              <div class="flex justify-between text-sm font-medium mb-1.5">
+                <span>Python</span>
+                <span class="text-xs text-neutral-500 dark:text-neutral-400">Intermediate</span>
+              </div>
+              <div class="h-2 rounded-full bg-neutral-200 dark:bg-neutral-900 overflow-hidden">
+                <div class="skill-bar-fill h-full rounded-full bg-gradient-to-r from-primary-600 to-cyan-400" style="--skill-level: 80%;"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between text-sm font-medium mb-1.5">
+                <span>PHP</span>
+                <span class="text-xs text-neutral-500 dark:text-neutral-400">Core</span>
+              </div>
+              <div class="h-2 rounded-full bg-neutral-200 dark:bg-neutral-900 overflow-hidden">
+                <div class="skill-bar-fill h-full rounded-full bg-gradient-to-r from-primary-600 to-cyan-400" style="--skill-level: 72%;"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between text-sm font-medium mb-1.5">
+                <span>MySQL</span>
+                <span class="text-xs text-neutral-500 dark:text-neutral-400">Relational DB</span>
+              </div>
+              <div class="h-2 rounded-full bg-neutral-200 dark:bg-neutral-900 overflow-hidden">
+                <div class="skill-bar-fill h-full rounded-full bg-gradient-to-r from-primary-600 to-cyan-400" style="--skill-level: 70%;"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between text-sm font-medium mb-1.5">
+                <span>Laravel</span>
+                <span class="text-xs text-neutral-500 dark:text-neutral-400">Framework</span>
+              </div>
+              <div class="h-2 rounded-full bg-neutral-200 dark:bg-neutral-900 overflow-hidden">
+                <div class="skill-bar-fill h-full rounded-full bg-gradient-to-r from-primary-600 to-cyan-400" style="--skill-level: 65%;"></div>
+              </div>
+            </div>
+          </div>
         </div>
 
-        <div
-          class="skill-card reveal bg-white/90 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 p-6 rounded-3xl shadow-soft dark:shadow-darksoft hover:shadow-xl transition duration-300">
-          <i class="fas fa-server text-3xl text-primary-600 mb-4"></i>
-          <h3 class="text-xl font-bold mb-4">Backend</h3>
-          <ul class="space-y-2 text-slate-600 dark:text-slate-300">
-            <li>PHP (Basic)</li>
-            <li>MySQL (Basic)</li>
-            <li>Laravel (Basic)</li>
-            <li>Python</li>
-          </ul>
+        <!-- Frontend -->
+        <div data-skill-category="frontend"
+          class="skill-card reveal bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 p-6 sm:p-7 rounded-3xl shadow-soft dark:shadow-darksoft">
+          <div class="flex items-start justify-between gap-4 mb-6">
+            <div class="flex items-center gap-3.5">
+              <div class="w-12 h-12 rounded-2xl bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 flex items-center justify-center text-xl">
+                <i class="fas fa-code"></i>
+              </div>
+              <div>
+                <h3 class="text-xl font-bold">Frontend</h3>
+                <p class="text-xs text-neutral-500 dark:text-neutral-400">Responsive UI &amp; interactions</p>
+              </div>
+            </div>
+            <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-neutral-100 dark:bg-neutral-900 text-neutral-600 dark:text-neutral-300 border border-neutral-200 dark:border-neutral-800">
+              Web UI
+            </span>
+          </div>
+
+          <div class="space-y-4">
+            <div>
+              <div class="flex justify-between text-sm font-medium mb-1.5">
+                <span>HTML5</span>
+                <span class="text-xs text-neutral-500 dark:text-neutral-400">Semantic Markup</span>
+              </div>
+              <div class="h-2 rounded-full bg-neutral-200 dark:bg-neutral-900 overflow-hidden">
+                <div class="skill-bar-fill h-full rounded-full bg-gradient-to-r from-cyan-500 to-primary-500" style="--skill-level: 88%;"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between text-sm font-medium mb-1.5">
+                <span>CSS3</span>
+                <span class="text-xs text-neutral-500 dark:text-neutral-400">Layout &amp; Animation</span>
+              </div>
+              <div class="h-2 rounded-full bg-neutral-200 dark:bg-neutral-900 overflow-hidden">
+                <div class="skill-bar-fill h-full rounded-full bg-gradient-to-r from-cyan-500 to-primary-500" style="--skill-level: 82%;"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between text-sm font-medium mb-1.5">
+                <span>Tailwind CSS</span>
+                <span class="text-xs text-neutral-500 dark:text-neutral-400">Utility-First</span>
+              </div>
+              <div class="h-2 rounded-full bg-neutral-200 dark:bg-neutral-900 overflow-hidden">
+                <div class="skill-bar-fill h-full rounded-full bg-gradient-to-r from-cyan-500 to-primary-500" style="--skill-level: 85%;"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between text-sm font-medium mb-1.5">
+                <span>JavaScript</span>
+                <span class="text-xs text-neutral-500 dark:text-neutral-400">DOM &amp; Logic</span>
+              </div>
+              <div class="h-2 rounded-full bg-neutral-200 dark:bg-neutral-900 overflow-hidden">
+                <div class="skill-bar-fill h-full rounded-full bg-gradient-to-r from-cyan-500 to-primary-500" style="--skill-level: 74%;"></div>
+              </div>
+            </div>
+          </div>
         </div>
 
-        <div
-          class="skill-card reveal bg-white/90 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 p-6 rounded-3xl shadow-soft dark:shadow-darksoft hover:shadow-xl transition duration-300">
-          <i class="fas fa-tools text-3xl text-primary-600 mb-4"></i>
-          <h3 class="text-xl font-bold mb-4">Tools</h3>
-          <ul class="space-y-2 text-slate-600 dark:text-slate-300">
-            <li>Git</li>
-            <li>GitHub</li>
-            <li>Figma</li>
-            <li>VS Code</li>
-          </ul>
+        <!-- Tools -->
+        <div data-skill-category="tools"
+          class="skill-card reveal bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 p-6 sm:p-7 rounded-3xl shadow-soft dark:shadow-darksoft">
+          <div class="flex items-start justify-between gap-4 mb-6">
+            <div class="flex items-center gap-3.5">
+              <div class="w-12 h-12 rounded-2xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center text-xl">
+                <i class="fas fa-tools"></i>
+              </div>
+              <div>
+                <h3 class="text-xl font-bold">Tools</h3>
+                <p class="text-xs text-neutral-500 dark:text-neutral-400">Version control, design &amp; editor</p>
+              </div>
+            </div>
+            <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-neutral-100 dark:bg-neutral-900 text-neutral-600 dark:text-neutral-300 border border-neutral-200 dark:border-neutral-800">
+              Daily Workflow
+            </span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div class="p-4 rounded-2xl bg-neutral-50 dark:bg-black border border-neutral-200 dark:border-neutral-800 hover:border-amber-500/40 transition">
+              <div class="flex items-center gap-2.5 font-semibold mb-1">
+                <i class="fab fa-git-alt text-orange-500"></i>
+                <span>Git</span>
+              </div>
+              <p class="text-xs text-neutral-500 dark:text-neutral-400">Branching &amp; version history</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-neutral-50 dark:bg-black border border-neutral-200 dark:border-neutral-800 hover:border-amber-500/40 transition">
+              <div class="flex items-center gap-2.5 font-semibold mb-1">
+                <i class="fab fa-github"></i>
+                <span>GitHub</span>
+              </div>
+              <p class="text-xs text-neutral-500 dark:text-neutral-400">Repositories &amp; collaboration</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-neutral-50 dark:bg-black border border-neutral-200 dark:border-neutral-800 hover:border-amber-500/40 transition">
+              <div class="flex items-center gap-2.5 font-semibold mb-1">
+                <i class="fab fa-figma text-pink-500"></i>
+                <span>Figma</span>
+              </div>
+              <p class="text-xs text-neutral-500 dark:text-neutral-400">Wireframing &amp; UI layouts</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-neutral-50 dark:bg-black border border-neutral-200 dark:border-neutral-800 hover:border-amber-500/40 transition">
+              <div class="flex items-center gap-2.5 font-semibold mb-1">
+                <i class="fas fa-terminal text-primary-500"></i>
+                <span>VS Code</span>
+              </div>
+              <p class="text-xs text-neutral-500 dark:text-neutral-400">Primary coding environment</p>
+            </div>
+          </div>
         </div>
 
-        <div
-          class="skill-card reveal bg-white/90 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 p-6 rounded-3xl shadow-soft dark:shadow-darksoft hover:shadow-xl transition duration-300">
-          <i class="fas fa-brain text-3xl text-primary-600 mb-4"></i>
-          <h3 class="text-xl font-bold mb-4">Soft Skills</h3>
-          <ul class="space-y-2 text-slate-600 dark:text-slate-300">
-            <li>Communication</li>
-            <li>Problem Solving</li>
-            <li>Time Management</li>
-            <li>Continuous Learning</li>
-          </ul>
+        <!-- Soft Skills -->
+        <div data-skill-category="soft"
+          class="skill-card reveal bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 p-6 sm:p-7 rounded-3xl shadow-soft dark:shadow-darksoft">
+          <div class="flex items-start justify-between gap-4 mb-6">
+            <div class="flex items-center gap-3.5">
+              <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-xl">
+                <i class="fas fa-brain"></i>
+              </div>
+              <div>
+                <h3 class="text-xl font-bold">Soft Skills</h3>
+                <p class="text-xs text-neutral-500 dark:text-neutral-400">Collaboration &amp; engineering habits</p>
+              </div>
+            </div>
+            <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-neutral-100 dark:bg-neutral-900 text-neutral-600 dark:text-neutral-300 border border-neutral-200 dark:border-neutral-800">
+              Mindset
+            </span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div class="p-4 rounded-2xl bg-neutral-50 dark:bg-black border border-neutral-200 dark:border-neutral-800 hover:border-emerald-500/40 transition">
+              <div class="flex items-center gap-2.5 font-semibold mb-1">
+                <i class="fas fa-comments text-emerald-500"></i>
+                <span>Communication</span>
+              </div>
+              <p class="text-xs text-neutral-500 dark:text-neutral-400">Clear team alignment</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-neutral-50 dark:bg-black border border-neutral-200 dark:border-neutral-800 hover:border-emerald-500/40 transition">
+              <div class="flex items-center gap-2.5 font-semibold mb-1">
+                <i class="fas fa-puzzle-piece text-primary-500"></i>
+                <span>Problem Solving</span>
+              </div>
+              <p class="text-xs text-neutral-500 dark:text-neutral-400">Structured debugging</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-neutral-50 dark:bg-black border border-neutral-200 dark:border-neutral-800 hover:border-emerald-500/40 transition">
+              <div class="flex items-center gap-2.5 font-semibold mb-1">
+                <i class="fas fa-clock text-amber-500"></i>
+                <span>Time Management</span>
+              </div>
+              <p class="text-xs text-neutral-500 dark:text-neutral-400">Consistent study &amp; delivery</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-neutral-50 dark:bg-black border border-neutral-200 dark:border-neutral-800 hover:border-emerald-500/40 transition">
+              <div class="flex items-center gap-2.5 font-semibold mb-1">
+                <i class="fas fa-rocket text-cyan-500"></i>
+                <span>Continuous Learning</span>
+              </div>
+              <p class="text-xs text-neutral-500 dark:text-neutral-400">Always exploring new tech</p>
+            </div>
+          </div>
         </div>
 
       </div>
     </div>
   </section>
 
-  <!-- Projects -->
-  <section id="projects" class="py-16 sm:py-20 lg:py-24 bg-white dark:bg-slate-900">
+  <!-- Projects (Filterable Asymmetric Bento Showcase + Quick-View Modal) -->
+  <section id="projects" class="py-16 sm:py-20 lg:py-24 bg-white dark:bg-neutral-950 border-y border-neutral-200/70 dark:border-neutral-900">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center mb-16 reveal">
+      <div class="text-center mb-10 reveal">
+        <span
+          class="inline-block px-3.5 py-1 rounded-full text-xs font-semibold uppercase tracking-widest bg-neutral-100 dark:bg-neutral-900 text-primary-600 dark:text-primary-400 border border-neutral-200 dark:border-neutral-800 mb-3">
+          Selected Works
+        </span>
         <h2 class="section-title text-3xl md:text-4xl font-bold">Projects</h2>
-        <p class="mt-4 text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">
+        <p class="mt-4 text-neutral-600 dark:text-neutral-400 max-w-2xl mx-auto">
           A selection of projects I’ve built to practice and improve my development skills.
         </p>
       </div>
 
-      <div class="grid md:grid-cols-2 xl:grid-cols-3 gap-8">
+      <!-- Project Filter Tabs -->
+      <div class="flex flex-wrap justify-center gap-2.5 mb-12 reveal" role="group" aria-label="Filter projects">
+        <button type="button" data-project-filter="all"
+          class="project-filter-btn active px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border border-neutral-300 dark:border-neutral-800 transition">
+          All (4)
+        </button>
+        <button type="button" data-project-filter="web"
+          class="project-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border border-neutral-300 dark:border-neutral-800 bg-neutral-50 dark:bg-black text-neutral-600 dark:text-neutral-300 hover:border-neutral-500 transition">
+          Web App (2)
+        </button>
+        <button type="button" data-project-filter="python"
+          class="project-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border border-neutral-300 dark:border-neutral-800 bg-neutral-50 dark:bg-black text-neutral-600 dark:text-neutral-300 hover:border-neutral-500 transition">
+          Python (2)
+        </button>
+      </div>
 
-        <!-- Project 1 -->
-        <div
-          class="project-card reveal bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl overflow-hidden shadow-soft dark:shadow-darksoft hover:shadow-2xl transition duration-300">
-          <img src="image/klktr.png" alt="Digital Calculator" class="w-full h-48 sm:h-52 object-cover">
-          <div class="p-6">
-            <h3 class="text-xl font-bold mb-3">Digital Calculator</h3>
-            <p class="text-slate-600 dark:text-slate-300 mb-4 leading-relaxed">
-              A responsive calculator built with HTML, CSS, and JavaScript featuring a clean and modern user interface.
-            </p>
-            <div class="flex flex-wrap gap-2 mb-5">
-              <span class="px-3 py-1 text-xs rounded-full bg-blue-100 text-blue-700">HTML</span>
-              <span class="px-3 py-1 text-xs rounded-full bg-cyan-100 text-cyan-700">CSS</span>
-              <span class="px-3 py-1 text-xs rounded-full bg-yellow-100 text-yellow-700">JavaScript</span>
+      <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-8">
+
+        <!-- Project 1 (Asymmetric 7 cols) -->
+        <article data-project-category="web" data-bento-span="md:col-span-7"
+          data-title="Digital Calculator"
+          data-category="Web Application"
+          data-image="image/klktr.png"
+          data-description="A responsive calculator built with HTML, CSS, and JavaScript featuring a clean and modern user interface with smooth arithmetic operations and keyboard-friendly controls."
+          data-stack="HTML,CSS,JavaScript"
+          data-demo="https://kalkulator-alakadar.vercel.app/"
+          data-github="https://github.com/yusufajaa13/Kalkulator-alakadar"
+          class="project-card md:col-span-7 reveal group bg-neutral-50 dark:bg-black border border-neutral-200 dark:border-neutral-800 rounded-3xl overflow-hidden shadow-soft dark:shadow-darksoft flex flex-col">
+          <div class="relative overflow-hidden h-56 sm:h-64">
+            <img src="image/klktr.png" alt="Digital Calculator" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent"></div>
+            <div class="absolute top-4 left-4 right-4 flex items-center justify-between">
+              <span class="px-3 py-1 rounded-full text-xs font-mono font-semibold bg-black/70 text-white backdrop-blur-md border border-white/15">
+                01 • Web App
+              </span>
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-medium bg-emerald-500/90 text-white">
+                Live
+              </span>
             </div>
-            <div class="flex flex-wrap gap-3">
-              <a href="https://kalkulator-alakadar.vercel.app/" target="_blank" rel="noopener noreferrer"
-                class="px-4 py-2 rounded-xl bg-primary-600 text-white text-sm font-semibold hover:bg-primary-700 transition">
-                Live Demo
-              </a>
-              <a href="https://github.com/yusufajaa13/Kalkulator-alakadar" target="_blank" rel="noopener noreferrer"
-                class="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-sm font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 transition">
-                GitHub
-              </a>
+            <button type="button" class="project-detail-btn absolute bottom-4 right-4 px-3.5 py-1.5 rounded-full bg-white/90 text-black text-xs font-semibold opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition">
+              <i class="fas fa-expand-alt mr-1"></i>Quick View
+            </button>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="text-xl font-bold mb-2.5">Digital Calculator</h3>
+              <p class="text-neutral-600 dark:text-neutral-300 mb-4 leading-relaxed text-sm sm:text-base">
+                A responsive calculator built with HTML, CSS, and JavaScript featuring a clean and modern user interface.
+              </p>
+            </div>
+            <div>
+              <div class="flex flex-wrap gap-2 mb-5">
+                <span class="px-3 py-1 text-xs rounded-full bg-blue-500/10 text-blue-600 dark:text-blue-400 font-medium">HTML</span>
+                <span class="px-3 py-1 text-xs rounded-full bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 font-medium">CSS</span>
+                <span class="px-3 py-1 text-xs rounded-full bg-amber-500/10 text-amber-600 dark:text-amber-400 font-medium">JavaScript</span>
+              </div>
+              <div class="flex flex-wrap gap-3">
+                <a href="https://kalkulator-alakadar.vercel.app/" target="_blank" rel="noopener noreferrer"
+                  class="px-4 py-2 rounded-xl bg-primary-600 text-white text-sm font-semibold hover:bg-primary-700 transition">
+                  Live Demo
+                </a>
+                <a href="https://github.com/yusufajaa13/Kalkulator-alakadar" target="_blank" rel="noopener noreferrer"
+                  class="px-4 py-2 rounded-xl border border-neutral-300 dark:border-neutral-800 text-sm font-semibold hover:bg-neutral-200/70 dark:hover:bg-neutral-900 transition">
+                  GitHub
+                </a>
+                <button type="button"
+                  class="project-detail-btn px-4 py-2 rounded-xl border border-neutral-300 dark:border-neutral-800 text-sm font-semibold text-neutral-600 dark:text-neutral-300 hover:bg-neutral-200/70 dark:hover:bg-neutral-900 transition">
+                  Details
+                </button>
+              </div>
             </div>
           </div>
-        </div>
+        </article>
 
-        <!-- Project 2 -->
-        <div
-          class="project-card reveal bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl overflow-hidden shadow-soft dark:shadow-darksoft hover:shadow-2xl transition duration-300">
-          <img src="image/Jam.png" alt="Digital Clock" class="w-full h-48 sm:h-52 object-cover">
-          <div class="p-6">
-            <h3 class="text-xl font-bold mb-3">Digital Clock</h3>
-            <p class="text-slate-600 dark:text-slate-300 mb-4 leading-relaxed">
-              A simple and responsive digital clock with a clean interface and real-time functionality using JavaScript.
-            </p>
-            <div class="flex flex-wrap gap-2 mb-5">
-              <span class="px-3 py-1 text-xs rounded-full bg-blue-100 text-blue-700">HTML</span>
-              <span class="px-3 py-1 text-xs rounded-full bg-cyan-100 text-cyan-700">CSS</span>
-              <span class="px-3 py-1 text-xs rounded-full bg-yellow-100 text-yellow-700">JavaScript</span>
+        <!-- Project 2 (Asymmetric 5 cols) -->
+        <article data-project-category="web" data-bento-span="md:col-span-5"
+          data-title="Digital Clock"
+          data-category="Web Application"
+          data-image="image/Jam.png"
+          data-description="A simple and responsive digital clock with a clean interface and real-time functionality using JavaScript."
+          data-stack="HTML,CSS,JavaScript"
+          data-demo="https://jamdigital-ten.vercel.app/"
+          data-github="https://github.com/yusufajaa13/Jam-digital-sederhana"
+          class="project-card md:col-span-5 reveal group bg-neutral-50 dark:bg-black border border-neutral-200 dark:border-neutral-800 rounded-3xl overflow-hidden shadow-soft dark:shadow-darksoft flex flex-col">
+          <div class="relative overflow-hidden h-56 sm:h-64">
+            <img src="image/Jam.png" alt="Digital Clock" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent"></div>
+            <div class="absolute top-4 left-4 right-4 flex items-center justify-between">
+              <span class="px-3 py-1 rounded-full text-xs font-mono font-semibold bg-black/70 text-white backdrop-blur-md border border-white/15">
+                02 • Web App
+              </span>
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-medium bg-emerald-500/90 text-white">
+                Live
+              </span>
             </div>
-            <div class="flex flex-wrap gap-3">
-              <a href="https://jamdigital-ten.vercel.app/" target="_blank" rel="noopener noreferrer"
-                class="px-4 py-2 rounded-xl bg-primary-600 text-white text-sm font-semibold hover:bg-primary-700 transition">
-                Live Demo
-              </a>
-              <a href="https://github.com/yusufajaa13/Jam-digital-sederhana" target="_blank" rel="noopener noreferrer"
-                class="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-sm font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 transition">
-                GitHub
-              </a>
+            <button type="button" class="project-detail-btn absolute bottom-4 right-4 px-3.5 py-1.5 rounded-full bg-white/90 text-black text-xs font-semibold opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition">
+              <i class="fas fa-expand-alt mr-1"></i>Quick View
+            </button>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="text-xl font-bold mb-2.5">Digital Clock</h3>
+              <p class="text-neutral-600 dark:text-neutral-300 mb-4 leading-relaxed text-sm sm:text-base">
+                A simple and responsive digital clock with a clean interface and real-time functionality using JavaScript.
+              </p>
+            </div>
+            <div>
+              <div class="flex flex-wrap gap-2 mb-5">
+                <span class="px-3 py-1 text-xs rounded-full bg-blue-500/10 text-blue-600 dark:text-blue-400 font-medium">HTML</span>
+                <span class="px-3 py-1 text-xs rounded-full bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 font-medium">CSS</span>
+                <span class="px-3 py-1 text-xs rounded-full bg-amber-500/10 text-amber-600 dark:text-amber-400 font-medium">JavaScript</span>
+              </div>
+              <div class="flex flex-wrap gap-3">
+                <a href="https://jamdigital-ten.vercel.app/" target="_blank" rel="noopener noreferrer"
+                  class="px-4 py-2 rounded-xl bg-primary-600 text-white text-sm font-semibold hover:bg-primary-700 transition">
+                  Live Demo
+                </a>
+                <a href="https://github.com/yusufajaa13/Jam-digital-sederhana" target="_blank" rel="noopener noreferrer"
+                  class="px-4 py-2 rounded-xl border border-neutral-300 dark:border-neutral-800 text-sm font-semibold hover:bg-neutral-200/70 dark:hover:bg-neutral-900 transition">
+                  GitHub
+                </a>
+                <button type="button"
+                  class="project-detail-btn px-4 py-2 rounded-xl border border-neutral-300 dark:border-neutral-800 text-sm font-semibold text-neutral-600 dark:text-neutral-300 hover:bg-neutral-200/70 dark:hover:bg-neutral-900 transition">
+                  Details
+                </button>
+              </div>
             </div>
           </div>
-        </div>
+        </article>
 
-        <!-- Project 3 -->
-        <div
-          class="project-card reveal bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl overflow-hidden shadow-soft dark:shadow-darksoft hover:shadow-2xl transition duration-300">
-          <img src="image/qrcode.png" alt="QR Code Generator" class="w-full h-48 sm:h-52 object-cover">
-          <div class="p-6">
-            <h3 class="text-xl font-bold mb-3">QR Code Generator</h3>
-            <p class="text-slate-600 dark:text-slate-300 mb-4 leading-relaxed">
-              A Python-based QR Code Generator that converts text or URLs into scannable QR codes efficiently.
-            </p>
-            <div class="flex flex-wrap gap-2 mb-5">
-              <span class="px-3 py-1 text-xs rounded-full bg-indigo-100 text-indigo-700">Python</span>
+        <!-- Project 3 (Asymmetric 5 cols) -->
+        <article data-project-category="python" data-bento-span="md:col-span-5"
+          data-title="QR Code Generator"
+          data-category="Python Utility"
+          data-image="image/qrcode.png"
+          data-description="A Python-based QR Code Generator that converts text or URLs into scannable QR codes efficiently."
+          data-stack="Python"
+          data-demo=""
+          data-github="https://github.com/yusufajaa13/QRcode-Generator"
+          class="project-card md:col-span-5 reveal group bg-neutral-50 dark:bg-black border border-neutral-200 dark:border-neutral-800 rounded-3xl overflow-hidden shadow-soft dark:shadow-darksoft flex flex-col">
+          <div class="relative overflow-hidden h-56 sm:h-64">
+            <img src="image/qrcode.png" alt="QR Code Generator" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent"></div>
+            <div class="absolute top-4 left-4 right-4 flex items-center justify-between">
+              <span class="px-3 py-1 rounded-full text-xs font-mono font-semibold bg-black/70 text-white backdrop-blur-md border border-white/15">
+                03 • Python Tool
+              </span>
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-medium bg-indigo-500/90 text-white">
+                Open Source
+              </span>
             </div>
-            <div class="flex flex-wrap gap-3">
-              <a href="https://github.com/yusufajaa13/QRcode-Generator" target="_blank" rel="noopener noreferrer"
-                class="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-sm font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 transition">
-                GitHub
-              </a>
+            <button type="button" class="project-detail-btn absolute bottom-4 right-4 px-3.5 py-1.5 rounded-full bg-white/90 text-black text-xs font-semibold opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition">
+              <i class="fas fa-expand-alt mr-1"></i>Quick View
+            </button>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="text-xl font-bold mb-2.5">QR Code Generator</h3>
+              <p class="text-neutral-600 dark:text-neutral-300 mb-4 leading-relaxed text-sm sm:text-base">
+                A Python-based QR Code Generator that converts text or URLs into scannable QR codes efficiently.
+              </p>
+            </div>
+            <div>
+              <div class="flex flex-wrap gap-2 mb-5">
+                <span class="px-3 py-1 text-xs rounded-full bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 font-medium">Python</span>
+              </div>
+              <div class="flex flex-wrap gap-3">
+                <a href="https://github.com/yusufajaa13/QRcode-Generator" target="_blank" rel="noopener noreferrer"
+                  class="px-4 py-2 rounded-xl border border-neutral-300 dark:border-neutral-800 text-sm font-semibold hover:bg-neutral-200/70 dark:hover:bg-neutral-900 transition">
+                  GitHub
+                </a>
+                <button type="button"
+                  class="project-detail-btn px-4 py-2 rounded-xl border border-neutral-300 dark:border-neutral-800 text-sm font-semibold text-neutral-600 dark:text-neutral-300 hover:bg-neutral-200/70 dark:hover:bg-neutral-900 transition">
+                  Details
+                </button>
+              </div>
             </div>
           </div>
-        </div>
+        </article>
 
-        <!-- Project 4 -->
-        <div
-          class="project-card reveal bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl overflow-hidden shadow-soft dark:shadow-darksoft hover:shadow-2xl transition duration-300">
-          <img src="image/grbpro.png" alt="QR Code Generator" class="w-full h-48 sm:h-52 object-cover">
-          <div class="p-6">
-            <h3 class="text-xl font-bold mb-3">Media GrabPro</h3>
-            <p class="text-slate-600 dark:text-slate-300 mb-4 leading-relaxed">
-              is a modern multi-platform video downloader desktop application built using Python and
-              PyQt6. The
-              application is designed with a clean, user-friendly interface and supports downloading content from
-              popular platforms
-              such as YouTube, TikTok, Instagram, and X (Twitter) using the powerful yt-dlp engine.
-            </p>
-            <div class="flex flex-wrap gap-2 mb-5">
-              <span class="px-3 py-1 text-xs rounded-full bg-indigo-100 text-indigo-700">Python</span>
+        <!-- Project 4 (Asymmetric 7 cols - Featured Desktop App) -->
+        <article data-project-category="python" data-bento-span="md:col-span-7"
+          data-title="Media GrabPro"
+          data-category="Desktop Application"
+          data-image="image/grbpro.png"
+          data-description="Media GrabPro is a modern multi-platform video downloader desktop application built using Python and PyQt6. The application is designed with a clean, user-friendly interface and supports downloading content from popular platforms such as YouTube, TikTok, Instagram, and X (Twitter) using the powerful yt-dlp engine."
+          data-stack="Python,PyQt6,yt-dlp"
+          data-demo=""
+          data-github="https://github.com/yusufajaa13/mediaGrabpro"
+          class="project-card md:col-span-7 reveal group bg-neutral-50 dark:bg-black border border-neutral-200 dark:border-neutral-800 rounded-3xl overflow-hidden shadow-soft dark:shadow-darksoft flex flex-col">
+          <div class="relative overflow-hidden h-56 sm:h-64">
+            <img src="image/grbpro.png" alt="Media GrabPro" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent"></div>
+            <div class="absolute top-4 left-4 right-4 flex items-center justify-between">
+              <span class="px-3 py-1 rounded-full text-xs font-mono font-semibold bg-black/70 text-white backdrop-blur-md border border-white/15">
+                04 • Desktop App
+              </span>
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-medium bg-primary-600 text-white">
+                Featured Python
+              </span>
             </div>
-            <div class="flex flex-wrap gap-3">
-              <a href="https://github.com/yusufajaa13/mediaGrabpro" target="_blank" rel="noopener noreferrer"
-                class="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-sm font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 transition">
-                GitHub
-              </a>
+            <button type="button" class="project-detail-btn absolute bottom-4 right-4 px-3.5 py-1.5 rounded-full bg-white/90 text-black text-xs font-semibold opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition">
+              <i class="fas fa-expand-alt mr-1"></i>Quick View
+            </button>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="text-xl font-bold mb-2.5">Media GrabPro</h3>
+              <p class="text-neutral-600 dark:text-neutral-300 mb-4 leading-relaxed text-sm sm:text-base">
+                Media GrabPro is a modern multi-platform video downloader desktop application built using Python and
+                PyQt6. The application is designed with a clean, user-friendly interface and supports downloading content
+                from popular platforms such as YouTube, TikTok, Instagram, and X (Twitter) using the powerful yt-dlp
+                engine.
+              </p>
+            </div>
+            <div>
+              <div class="flex flex-wrap gap-2 mb-5">
+                <span class="px-3 py-1 text-xs rounded-full bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 font-medium">Python</span>
+                <span class="px-3 py-1 text-xs rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-medium">PyQt6</span>
+                <span class="px-3 py-1 text-xs rounded-full bg-primary-500/10 text-primary-600 dark:text-primary-400 font-medium">yt-dlp</span>
+              </div>
+              <div class="flex flex-wrap gap-3">
+                <a href="https://github.com/yusufajaa13/mediaGrabpro" target="_blank" rel="noopener noreferrer"
+                  class="px-4 py-2 rounded-xl border border-neutral-300 dark:border-neutral-800 text-sm font-semibold hover:bg-neutral-200/70 dark:hover:bg-neutral-900 transition">
+                  GitHub
+                </a>
+                <button type="button"
+                  class="project-detail-btn px-4 py-2 rounded-xl border border-neutral-300 dark:border-neutral-800 text-sm font-semibold text-neutral-600 dark:text-neutral-300 hover:bg-neutral-200/70 dark:hover:bg-neutral-900 transition">
+                  Details
+                </button>
+              </div>
             </div>
           </div>
-        </div>
+        </article>
 
       </div>
     </div>
   </section>
 
-  <!-- Contact -->
-  <section id="contact" class="py-16 sm:py-20 lg:py-24">
+  <!-- Interactive Engineering Lab (API Playground + F1 Reaction Test) -->
+  <section id="lab" class="py-16 sm:py-20 lg:py-24 bg-neutral-50 dark:bg-black border-b border-neutral-200/70 dark:border-neutral-900">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center mb-16 reveal">
-        <h2 class="section-title text-3xl md:text-4xl font-bold">Get In Touch</h2>
-        <p class="mt-4 text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">
-          If you’d like to connect, collaborate, or simply say hello, feel free to reach out.
+      <div class="text-center mb-10 reveal">
+        <span
+          class="inline-block px-3.5 py-1 rounded-full text-xs font-semibold uppercase tracking-widest bg-white dark:bg-neutral-950 text-primary-600 dark:text-primary-400 border border-neutral-200 dark:border-neutral-800 mb-3">
+          Interactive Sandbox
+        </span>
+        <h2 class="section-title text-3xl md:text-4xl font-bold">Engineering Lab</h2>
+        <p class="mt-4 text-neutral-600 dark:text-neutral-400 max-w-2xl mx-auto">
+          Two interactive micro-experiences combining my passion for backend systems and Formula One engineering.
         </p>
       </div>
 
-      <div class="grid lg:grid-cols-2 gap-10">
+      <!-- Lab Mode Tabs -->
+      <div class="flex flex-wrap justify-center gap-2.5 mb-10 reveal" role="tablist" aria-label="Interactive lab tabs">
+        <button type="button" data-lab-tab="api"
+          class="lab-tab-btn active px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold border border-neutral-300 dark:border-neutral-800 transition">
+          <i class="fas fa-code-branch mr-2"></i>Backend API Simulator
+        </button>
+        <button type="button" data-lab-tab="f1"
+          class="lab-tab-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold border border-neutral-300 dark:border-neutral-800 bg-white dark:bg-neutral-950 text-neutral-600 dark:text-neutral-300 hover:border-neutral-500 transition">
+          <i class="fas fa-flag-checkered mr-2"></i>F1 Lights-Out Reaction
+        </button>
+      </div>
 
-        <div
-          class="reveal bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 rounded-3xl shadow-soft dark:shadow-darksoft">
-          <h3 class="text-2xl font-bold mb-6">Contact Information</h3>
-          <div class="space-y-5 text-slate-600 dark:text-slate-300">
-            <p><strong>Email:</strong> mochyusuffirdaus18@gmail.com</p>
-            <p><strong>Phone:</strong> (+62) 821 2241 5812</p>
-            <p><strong>Location:</strong> West Java, Indonesia</p>
+      <!-- Lab Panel 1: Backend API Simulator -->
+      <div id="lab-panel-api" class="lab-panel max-w-5xl mx-auto reveal">
+        <div class="rounded-3xl bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 shadow-soft dark:shadow-darksoft overflow-hidden">
+          <div class="p-5 sm:p-6 border-b border-neutral-200 dark:border-neutral-800 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" data-endpoint="profile"
+                class="api-endpoint-btn active px-3.5 py-1.5 rounded-full text-xs font-mono font-semibold border border-neutral-300 dark:border-neutral-800 transition">
+                GET /api/v1/profile
+              </button>
+              <button type="button" data-endpoint="skills"
+                class="api-endpoint-btn px-3.5 py-1.5 rounded-full text-xs font-mono font-semibold border border-neutral-300 dark:border-neutral-800 bg-neutral-50 dark:bg-black text-neutral-600 dark:text-neutral-300 transition">
+                GET /api/v1/skills
+              </button>
+              <button type="button" data-endpoint="projects"
+                class="api-endpoint-btn px-3.5 py-1.5 rounded-full text-xs font-mono font-semibold border border-neutral-300 dark:border-neutral-800 bg-neutral-50 dark:bg-black text-neutral-600 dark:text-neutral-300 transition">
+                GET /api/v1/projects
+              </button>
+              <button type="button" data-endpoint="telemetry"
+                class="api-endpoint-btn px-3.5 py-1.5 rounded-full text-xs font-mono font-semibold border border-neutral-300 dark:border-neutral-800 bg-neutral-50 dark:bg-black text-neutral-600 dark:text-neutral-300 transition">
+                GET /api/v1/f1-mindset
+              </button>
+            </div>
+
+            <button id="api-send-btn" type="button"
+              class="px-4 py-2 rounded-xl bg-primary-600 hover:bg-primary-700 text-white text-xs font-semibold transition flex items-center gap-2">
+              <i class="fas fa-bolt"></i>
+              <span>Send Request</span>
+            </button>
           </div>
 
-          <div class="flex gap-4 mt-8">
+          <div class="p-5 sm:p-6 bg-neutral-950 text-neutral-200 font-mono text-xs sm:text-sm">
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-4 border-b border-neutral-800">
+              <div class="flex items-center gap-3">
+                <span id="api-status" class="px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-400 text-xs font-semibold">
+                  200 OK
+                </span>
+                <span id="api-latency" class="text-xs text-neutral-400">12 ms • application/json</span>
+              </div>
+              <button id="api-copy-btn" type="button"
+                class="px-3 py-1 rounded-lg bg-neutral-900 border border-neutral-800 text-xs text-neutral-300 hover:text-white transition">
+                <i class="far fa-copy mr-1"></i>Copy JSON
+              </button>
+            </div>
+            <pre id="api-response" class="overflow-x-auto leading-relaxed max-h-72 text-emerald-300"></pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lab Panel 2: F1 Lights-Out Reaction Timer -->
+      <div id="lab-panel-f1" class="lab-panel hidden max-w-3xl mx-auto">
+        <div class="rounded-3xl bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 p-6 sm:p-8 shadow-soft dark:shadow-darksoft text-center">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+            <span class="px-3 py-1 rounded-full bg-red-500/10 text-red-500 text-xs font-semibold">
+              <i class="fas fa-gauge-high mr-1.5"></i>Race Start Simulator
+            </span>
+            <div class="text-xs font-mono text-neutral-500 dark:text-neutral-400">
+              Personal Best: <span id="f1-best" class="font-bold text-neutral-900 dark:text-white">-- ms</span>
+            </div>
+          </div>
+
+          <!-- 5 F1 Gantry Lights -->
+          <div id="f1-lights" class="inline-flex items-center gap-3 sm:gap-4 px-5 py-4 rounded-2xl bg-neutral-900 border border-neutral-800 mb-6">
+            <span class="f1-light w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-neutral-800 border border-neutral-700"></span>
+            <span class="f1-light w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-neutral-800 border border-neutral-700"></span>
+            <span class="f1-light w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-neutral-800 border border-neutral-700"></span>
+            <span class="f1-light w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-neutral-800 border border-neutral-700"></span>
+            <span class="f1-light w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-neutral-800 border border-neutral-700"></span>
+          </div>
+
+          <!-- Interactive Track Pad -->
+          <button id="f1-stage" type="button"
+            class="w-full py-10 px-6 rounded-2xl border-2 border-dashed border-neutral-300 dark:border-neutral-800 bg-neutral-50 dark:bg-black hover:border-primary-500/60 transition cursor-pointer select-none">
+            <p id="f1-result" class="text-3xl sm:text-4xl font-black mb-2">Tap to Start Race</p>
+            <p id="f1-rating" class="text-xs sm:text-sm text-neutral-500 dark:text-neutral-400">
+              Wait for all 5 red lights to go out, then click or press Space as fast as you can!
+            </p>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact (Interactive Contact Hub + Live Local Time + Quick Copy + Topic Chips) -->
+  <section id="contact" class="py-16 sm:py-20 lg:py-24 bg-grid-pattern relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="text-center mb-14 reveal">
+        <span
+          class="inline-block px-3.5 py-1 rounded-full text-xs font-semibold uppercase tracking-widest bg-white dark:bg-neutral-950 text-primary-600 dark:text-primary-400 border border-neutral-200 dark:border-neutral-800 mb-3">
+          Let's Connect
+        </span>
+        <h2 class="section-title text-3xl md:text-4xl font-bold">Get In Touch</h2>
+        <p class="mt-4 text-neutral-600 dark:text-neutral-400 max-w-2xl mx-auto">
+          Have a project idea, collaboration, or just want to connect? Send a message or reach me directly below.
+        </p>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-8 items-stretch">
+
+        <!-- Left Contact Hub -->
+        <div class="lg:col-span-5 flex flex-col gap-5 reveal">
+
+          <!-- Availability & Live WIB Clock Card -->
+          <div
+            class="bento-card p-6 rounded-3xl bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 shadow-soft dark:shadow-darksoft">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+              <span
+                class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-xs font-semibold">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                Open for Collaboration
+              </span>
+              <span class="inline-flex items-center gap-1.5 text-xs font-mono text-neutral-500 dark:text-neutral-400">
+                <i class="far fa-clock text-primary-500"></i>
+                <span id="local-time">--:-- WIB</span>
+              </span>
+            </div>
+            <h3 class="text-xl font-bold mb-1.5">Let’s build something meaningful</h3>
+            <p class="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
+              Based in West Java, Indonesia (UTC+7). Feel free to reach out for student collaborations, web projects, or
+              backend discussions.
+            </p>
+          </div>
+
+          <!-- Interactive Copyable Channels -->
+          <div class="space-y-3.5">
+            <!-- Email -->
+            <div
+              class="bento-card p-4 rounded-2xl bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 shadow-soft dark:shadow-darksoft flex items-center justify-between gap-3">
+              <a href="mailto:mochyusuffirdaus18@gmail.com" class="flex items-center gap-3.5 min-w-0 group">
+                <div
+                  class="w-11 h-11 rounded-xl bg-primary-500/10 text-primary-600 dark:text-primary-400 flex items-center justify-center shrink-0">
+                  <i class="fas fa-envelope"></i>
+                </div>
+                <div class="min-w-0">
+                  <p class="text-[11px] uppercase tracking-wider text-neutral-500 dark:text-neutral-400 font-semibold">Email</p>
+                  <p class="text-sm font-semibold truncate group-hover:text-primary-500 transition">
+                    mochyusuffirdaus18@gmail.com
+                  </p>
+                </div>
+              </a>
+              <button type="button" data-copy="mochyusuffirdaus18@gmail.com" aria-label="Copy email"
+                class="copy-btn px-3 py-1.5 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-black text-xs font-semibold hover:border-primary-500/50 transition shrink-0">
+                <i class="far fa-copy mr-1"></i>Copy
+              </button>
+            </div>
+
+            <!-- Phone -->
+            <div
+              class="bento-card p-4 rounded-2xl bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 shadow-soft dark:shadow-darksoft flex items-center justify-between gap-3">
+              <a href="tel:+6282122415812" class="flex items-center gap-3.5 min-w-0 group">
+                <div
+                  class="w-11 h-11 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+                  <i class="fas fa-phone"></i>
+                </div>
+                <div class="min-w-0">
+                  <p class="text-[11px] uppercase tracking-wider text-neutral-500 dark:text-neutral-400 font-semibold">Phone</p>
+                  <p class="text-sm font-semibold truncate group-hover:text-emerald-500 transition">
+                    (+62) 821 2241 5812
+                  </p>
+                </div>
+              </a>
+              <button type="button" data-copy="+6282122415812" aria-label="Copy phone number"
+                class="copy-btn px-3 py-1.5 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-black text-xs font-semibold hover:border-emerald-500/50 transition shrink-0">
+                <i class="far fa-copy mr-1"></i>Copy
+              </button>
+            </div>
+
+            <!-- Location -->
+            <div
+              class="bento-card p-4 rounded-2xl bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 shadow-soft dark:shadow-darksoft flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3.5 min-w-0">
+                <div
+                  class="w-11 h-11 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
+                  <i class="fas fa-location-dot"></i>
+                </div>
+                <div class="min-w-0">
+                  <p class="text-[11px] uppercase tracking-wider text-neutral-500 dark:text-neutral-400 font-semibold">Location</p>
+                  <p class="text-sm font-semibold truncate">West Java, Indonesia</p>
+                </div>
+              </div>
+              <span class="px-2.5 py-1 rounded-lg bg-neutral-100 dark:bg-neutral-900 text-[11px] font-mono text-neutral-500 dark:text-neutral-400 shrink-0">
+                UTC+7
+              </span>
+            </div>
+          </div>
+
+          <!-- Rich Social Cards -->
+          <div class="grid grid-cols-3 gap-3 mt-auto">
             <a href="https://github.com/yusufajaa13" target="_blank" rel="noopener noreferrer"
-              class="w-11 h-11 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center hover:scale-105 transition">
-              <i class="fab fa-github"></i>
+              class="bento-card group p-3.5 rounded-2xl bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 shadow-soft dark:shadow-darksoft hover:border-primary-500/50 transition">
+              <div class="flex items-center justify-between mb-2">
+                <i class="fab fa-github text-lg"></i>
+                <i class="fas fa-arrow-up-right-from-square text-[10px] text-neutral-400 group-hover:text-primary-500 transition"></i>
+              </div>
+              <p class="text-xs font-bold">GitHub</p>
+              <p class="text-[11px] text-neutral-500 dark:text-neutral-400 truncate">@yusufajaa13</p>
             </a>
+
             <a href="https://www.linkedin.com/in/moch-yusuf-firdaus-196039378" target="_blank" rel="noopener noreferrer"
-              class="w-11 h-11 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center hover:scale-105 transition">
-              <i class="fab fa-linkedin-in"></i>
+              class="bento-card group p-3.5 rounded-2xl bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 shadow-soft dark:shadow-darksoft hover:border-primary-500/50 transition">
+              <div class="flex items-center justify-between mb-2">
+                <i class="fab fa-linkedin-in text-lg text-primary-500"></i>
+                <i class="fas fa-arrow-up-right-from-square text-[10px] text-neutral-400 group-hover:text-primary-500 transition"></i>
+              </div>
+              <p class="text-xs font-bold">LinkedIn</p>
+              <p class="text-[11px] text-neutral-500 dark:text-neutral-400 truncate">Connect</p>
             </a>
+
             <a href="https://www.instagram.com/ysfajaa12_/" target="_blank" rel="noopener noreferrer"
-              class="w-11 h-11 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center hover:scale-105 transition">
-              <i class="fab fa-instagram"></i>
+              class="bento-card group p-3.5 rounded-2xl bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 shadow-soft dark:shadow-darksoft hover:border-primary-500/50 transition">
+              <div class="flex items-center justify-between mb-2">
+                <i class="fab fa-instagram text-lg text-pink-500"></i>
+                <i class="fas fa-arrow-up-right-from-square text-[10px] text-neutral-400 group-hover:text-primary-500 transition"></i>
+              </div>
+              <p class="text-xs font-bold">Instagram</p>
+              <p class="text-[11px] text-neutral-500 dark:text-neutral-400 truncate">@ysfajaa12_</p>
             </a>
           </div>
         </div>
 
+        <!-- Right Interactive Message Studio -->
         <div
-          class="reveal bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 rounded-3xl shadow-soft dark:shadow-darksoft">
-          <form action="https://api.web3forms.com/submit" method="POST">
-            <input type="hidden" name="apikey" value="ec9ffd17-2ad3-42a5-a87e-6a6924da1db1">
-            <div>
-              <label class="block mb-2 font-medium">Name</label>
-              <input type="text" name="name" placeholder="Your Name"
-                class="w-full px-4 py-3 rounded-2xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition"
-                required>
+          class="lg:col-span-7 reveal bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 p-6 sm:p-8 rounded-3xl shadow-soft dark:shadow-darksoft flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+              <div>
+                <h3 class="text-2xl font-bold">Send a Message</h3>
+                <p class="text-xs sm:text-sm text-neutral-500 dark:text-neutral-400 mt-1">
+                  Pick a quick topic or write your message directly.
+                </p>
+              </div>
+              <span class="px-3 py-1 rounded-full text-[11px] font-mono bg-neutral-100 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 text-neutral-500 dark:text-neutral-400">
+                Direct Inbox
+              </span>
             </div>
 
-            <div>
-              <label class="block mb-2 font-medium">Email</label>
-              <input type="email" name="email" placeholder="your@email.com"
-                class="w-full px-4 py-3 rounded-2xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition"
-                required>
+            <!-- Topic Selector Chips -->
+            <div class="flex flex-wrap gap-2 mb-6" role="group" aria-label="Message topic">
+              <button type="button" data-topic="Collaboration"
+                class="topic-chip active px-3.5 py-1.5 rounded-full text-xs font-semibold border border-neutral-300 dark:border-neutral-800 transition">
+                Collaboration
+              </button>
+              <button type="button" data-topic="Project Idea"
+                class="topic-chip px-3.5 py-1.5 rounded-full text-xs font-semibold border border-neutral-300 dark:border-neutral-800 bg-neutral-50 dark:bg-black text-neutral-600 dark:text-neutral-300 hover:border-neutral-500 transition">
+                Project Idea
+              </button>
+              <button type="button" data-topic="Backend Inquiry"
+                class="topic-chip px-3.5 py-1.5 rounded-full text-xs font-semibold border border-neutral-300 dark:border-neutral-800 bg-neutral-50 dark:bg-black text-neutral-600 dark:text-neutral-300 hover:border-neutral-500 transition">
+                Backend Inquiry
+              </button>
+              <button type="button" data-topic="Just Saying Hi"
+                class="topic-chip px-3.5 py-1.5 rounded-full text-xs font-semibold border border-neutral-300 dark:border-neutral-800 bg-neutral-50 dark:bg-black text-neutral-600 dark:text-neutral-300 hover:border-neutral-500 transition">
+                Just Saying Hi
+              </button>
             </div>
 
-            <div>
-              <label class="block mb-2 font-medium">Message</label>
-              <textarea name="message" rows="5" placeholder="Write your message..."
-                class="w-full px-4 py-3 rounded-2xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition"
-                required></textarea>
-            </div>
+            <form id="contact-form" action="https://api.web3forms.com/submit" method="POST" class="space-y-5">
+              <input type="hidden" name="apikey" value="ec9ffd17-2ad3-42a5-a87e-6a6924da1db1">
+              <input type="hidden" id="contact-subject" name="subject" value="Portfolio Contact: Collaboration">
 
-            <input type="hidden" name="redirect" value="https://web3forms.com/success">
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="contact-name" class="block mb-2 text-sm font-medium">Name</label>
+                  <div class="relative">
+                    <i class="far fa-user absolute left-4 top-1/2 -translate-y-1/2 text-neutral-400 text-sm"></i>
+                    <input id="contact-name" type="text" name="name" placeholder="Your Name"
+                      class="w-full pl-10 pr-4 py-3 rounded-2xl border border-neutral-300 dark:border-neutral-800 bg-neutral-50 dark:bg-black outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition"
+                      required>
+                  </div>
+                </div>
 
-            <button type="submit"
-              class="w-full py-3 rounded-2xl bg-primary-600 text-white font-semibold hover:bg-primary-700 transition">
-              Send Message
-            </button>
-          </form>
+                <div>
+                  <label for="contact-email" class="block mb-2 text-sm font-medium">Email</label>
+                  <div class="relative">
+                    <i class="far fa-envelope absolute left-4 top-1/2 -translate-y-1/2 text-neutral-400 text-sm"></i>
+                    <input id="contact-email" type="email" name="email" placeholder="your@email.com"
+                      class="w-full pl-10 pr-4 py-3 rounded-2xl border border-neutral-300 dark:border-neutral-800 bg-neutral-50 dark:bg-black outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition"
+                      required>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <label for="contact-message" class="text-sm font-medium">Message</label>
+                  <span id="message-counter" class="text-xs font-mono text-neutral-400">0 / 500</span>
+                </div>
+                <textarea id="contact-message" name="message" rows="5" maxlength="500"
+                  placeholder="Tell me about your idea, project, or just say hello..."
+                  class="w-full px-4 py-3 rounded-2xl border border-neutral-300 dark:border-neutral-800 bg-neutral-50 dark:bg-black outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition resize-none"
+                  required></textarea>
+              </div>
+
+              <input type="hidden" name="redirect" value="https://web3forms.com/success">
+
+              <button id="contact-submit" type="submit"
+                class="group w-full py-3.5 rounded-2xl bg-primary-600 text-white font-semibold hover:bg-primary-700 transition flex items-center justify-center gap-2.5 shadow-lg shadow-primary-600/20">
+                <span>Send Message</span>
+                <i class="fas fa-paper-plane text-xs transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"></i>
+              </button>
+            </form>
+          </div>
         </div>
 
       </div>
     </div>
   </section>
 
+  <!-- Project Quick-View Modal -->
+  <div id="project-modal" class="fixed inset-0 z-[80] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="relative w-full max-w-2xl rounded-3xl bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 overflow-hidden shadow-2xl">
+      <button id="modal-close" aria-label="Close modal"
+        class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-black/70 text-white hover:bg-black flex items-center justify-center transition">
+        <i class="fas fa-xmark"></i>
+      </button>
+      <img id="modal-image" src="" alt="" class="w-full h-60 sm:h-72 object-cover">
+      <div class="p-6 sm:p-8">
+        <div class="flex items-center justify-between gap-3 mb-3">
+          <span id="modal-category" class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-primary-500/10 text-primary-600 dark:text-primary-400"></span>
+          <span id="modal-counter" class="text-xs font-mono text-neutral-400">01 / 04</span>
+        </div>
+        <h3 id="modal-title" class="text-2xl font-bold mb-3"></h3>
+        <p id="modal-description" class="text-neutral-600 dark:text-neutral-300 leading-relaxed mb-5"></p>
+        <div id="modal-stack" class="flex flex-wrap gap-2 mb-6"></div>
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap gap-3">
+            <a id="modal-demo" href="#" target="_blank" rel="noopener noreferrer"
+              class="px-5 py-2.5 rounded-xl bg-primary-600 text-white text-sm font-semibold hover:bg-primary-700 transition">
+              Live Demo
+            </a>
+            <a id="modal-github" href="#" target="_blank" rel="noopener noreferrer"
+              class="px-5 py-2.5 rounded-xl border border-neutral-300 dark:border-neutral-800 text-sm font-semibold hover:bg-neutral-100 dark:hover:bg-neutral-900 transition">
+              View on GitHub
+            </a>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="modal-prev" type="button" aria-label="Previous project"
+              class="w-10 h-10 rounded-xl border border-neutral-300 dark:border-neutral-800 flex items-center justify-center text-sm hover:bg-neutral-100 dark:hover:bg-neutral-900 transition">
+              <i class="fas fa-chevron-left"></i>
+            </button>
+            <button id="modal-next" type="button" aria-label="Next project"
+              class="w-10 h-10 rounded-xl border border-neutral-300 dark:border-neutral-800 flex items-center justify-center text-sm hover:bg-neutral-100 dark:hover:bg-neutral-900 transition">
+              <i class="fas fa-chevron-right"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Command Palette Quick-Jump Modal (Ctrl+K) -->
+  <div id="command-palette" role="dialog" aria-modal="true" aria-label="Quick navigation command palette"
+    class="fixed inset-0 z-[90] hidden items-start justify-center pt-20 sm:pt-28 px-4 bg-black/75 backdrop-blur-sm">
+    <div
+      class="w-full max-w-xl rounded-3xl bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 shadow-2xl overflow-hidden">
+      <div class="flex items-center gap-3 px-4 sm:px-5 py-3.5 border-b border-neutral-200 dark:border-neutral-800">
+        <i class="fas fa-magnifying-glass text-primary-500 text-sm"></i>
+        <input id="command-input" type="text" autocomplete="off"
+          placeholder="Jump to section, project, or action..."
+          class="w-full bg-transparent text-sm sm:text-base outline-none text-neutral-900 dark:text-white placeholder-neutral-400">
+        <button id="command-close" type="button"
+          class="px-2 py-1 rounded-lg bg-neutral-100 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 text-[11px] font-mono text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white transition">
+          ESC
+        </button>
+      </div>
+
+      <div id="command-list" class="max-h-80 overflow-y-auto p-2.5 space-y-1">
+        <button type="button" data-cmd-action="scroll:#home" data-cmd-label="Home Hero Overview"
+          class="command-item selected w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl border border-transparent text-left text-sm transition">
+          <span class="flex items-center gap-3">
+            <i class="fas fa-house text-xs text-primary-500 w-4 text-center"></i>
+            <span>Go to <strong>Home</strong></span>
+          </span>
+          <span class="text-[11px] font-mono text-neutral-400">Section</span>
+        </button>
+
+        <button type="button" data-cmd-action="scroll:#about" data-cmd-label="About Me Profile Story"
+          class="command-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl border border-transparent text-left text-sm transition">
+          <span class="flex items-center gap-3">
+            <i class="fas fa-user text-xs text-primary-500 w-4 text-center"></i>
+            <span>Go to <strong>About Me</strong></span>
+          </span>
+          <span class="text-[11px] font-mono text-neutral-400">Section</span>
+        </button>
+
+        <button type="button" data-cmd-action="scroll:#skills" data-cmd-label="My Skills Stack PHP Laravel Python"
+          class="command-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl border border-transparent text-left text-sm transition">
+          <span class="flex items-center gap-3">
+            <i class="fas fa-layer-group text-xs text-primary-500 w-4 text-center"></i>
+            <span>Go to <strong>My Skills</strong></span>
+          </span>
+          <span class="text-[11px] font-mono text-neutral-400">Section</span>
+        </button>
+
+        <button type="button" data-cmd-action="scroll:#projects" data-cmd-label="Projects Portfolio Calculator Clock QR GrabPro"
+          class="command-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl border border-transparent text-left text-sm transition">
+          <span class="flex items-center gap-3">
+            <i class="fas fa-folder-open text-xs text-primary-500 w-4 text-center"></i>
+            <span>Go to <strong>Projects</strong></span>
+          </span>
+          <span class="text-[11px] font-mono text-neutral-400">Section</span>
+        </button>
+
+        <button type="button" data-cmd-action="scroll:#lab" data-cmd-label="Engineering Lab API Simulator F1 Reaction Game"
+          class="command-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl border border-transparent text-left text-sm transition">
+          <span class="flex items-center gap-3">
+            <i class="fas fa-flask text-xs text-primary-500 w-4 text-center"></i>
+            <span>Go to <strong>Engineering Lab</strong></span>
+          </span>
+          <span class="text-[11px] font-mono text-neutral-400">Sandbox</span>
+        </button>
+
+        <button type="button" data-cmd-action="scroll:#contact" data-cmd-label="Get In Touch Contact Form Email"
+          class="command-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl border border-transparent text-left text-sm transition">
+          <span class="flex items-center gap-3">
+            <i class="fas fa-paper-plane text-xs text-primary-500 w-4 text-center"></i>
+            <span>Go to <strong>Get In Touch</strong></span>
+          </span>
+          <span class="text-[11px] font-mono text-neutral-400">Section</span>
+        </button>
+
+        <button type="button" data-cmd-action="accent:red" data-cmd-label="Accent Color F1 Crimson Red Theme"
+          class="command-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl border border-transparent text-left text-sm transition">
+          <span class="flex items-center gap-3">
+            <span class="w-3.5 h-3.5 rounded-full bg-red-600 inline-block"></span>
+            <span>Switch Accent: <strong>F1 Crimson</strong></span>
+          </span>
+          <span class="text-[11px] font-mono text-neutral-400">Theme</span>
+        </button>
+
+        <button type="button" data-cmd-action="accent:blue" data-cmd-label="Accent Color Cobalt Blue Theme"
+          class="command-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl border border-transparent text-left text-sm transition">
+          <span class="flex items-center gap-3">
+            <span class="w-3.5 h-3.5 rounded-full bg-blue-600 inline-block"></span>
+            <span>Switch Accent: <strong>Cobalt Blue</strong></span>
+          </span>
+          <span class="text-[11px] font-mono text-neutral-400">Theme</span>
+        </button>
+
+        <button type="button" data-cmd-action="accent:emerald" data-cmd-label="Accent Color Cyber Emerald Green Theme"
+          class="command-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl border border-transparent text-left text-sm transition">
+          <span class="flex items-center gap-3">
+            <span class="w-3.5 h-3.5 rounded-full bg-emerald-500 inline-block"></span>
+            <span>Switch Accent: <strong>Cyber Emerald</strong></span>
+          </span>
+          <span class="text-[11px] font-mono text-neutral-400">Theme</span>
+        </button>
+
+        <button type="button" data-cmd-action="theme" data-cmd-label="Toggle Dark Light Theme Mode"
+          class="command-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl border border-transparent text-left text-sm transition">
+          <span class="flex items-center gap-3">
+            <i class="fas fa-circle-half-stroke text-xs text-amber-500 w-4 text-center"></i>
+            <span>Toggle <strong>Dark / Light Mode</strong></span>
+          </span>
+          <span class="text-[11px] font-mono text-neutral-400">Action</span>
+        </button>
+
+        <button type="button" data-cmd-action="copy:mochyusuffirdaus18@gmail.com" data-cmd-label="Copy Email Address"
+          class="command-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl border border-transparent text-left text-sm transition">
+          <span class="flex items-center gap-3">
+            <i class="far fa-copy text-xs text-emerald-500 w-4 text-center"></i>
+            <span>Copy <strong>Email Address</strong></span>
+          </span>
+          <span class="text-[11px] font-mono text-neutral-400">Action</span>
+        </button>
+
+        <button type="button" data-cmd-action="link:https://github.com/yusufajaa13" data-cmd-label="Open GitHub Profile"
+          class="command-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl border border-transparent text-left text-sm transition">
+          <span class="flex items-center gap-3">
+            <i class="fab fa-github text-xs w-4 text-center"></i>
+            <span>Open <strong>GitHub Profile</strong></span>
+          </span>
+          <span class="text-[11px] font-mono text-neutral-400">External</span>
+        </button>
+      </div>
+
+      <div id="command-empty" class="hidden px-5 py-8 text-center text-sm text-neutral-500 dark:text-neutral-400">
+        No matching command found.
+      </div>
+
+      <div
+        class="px-4 py-2.5 border-t border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-black flex items-center justify-between text-[11px] text-neutral-500 dark:text-neutral-400 font-mono">
+        <span>↑↓ Navigate • ↵ Select</span>
+        <span>Ctrl + K</span>
+      </div>
+    </div>
+  </div>
+
   <!-- Footer -->
-  <footer class="border-t border-slate-200 dark:border-slate-800 py-8 text-center text-slate-500 dark:text-slate-400">
+  <footer class="border-t border-neutral-200 dark:border-neutral-900 bg-white dark:bg-black py-8 text-center text-neutral-500 dark:text-neutral-400">
     <p>© 2026 Moch Yusuf Firdaus. All rights reserved.</p>
   </footer>
 
-  <!-- Back to Top -->
-  <button id="back-to-top"
-    class="fixed bottom-6 right-6 w-12 h-12 rounded-full bg-primary-600 text-white shadow-lg hidden hover:bg-primary-700 transition">
-    <i class="fas fa-arrow-up"></i>
+  <!-- Back to Top with Live Circular Scroll Ring -->
+  <button id="back-to-top" aria-label="Back to top"
+    class="fixed bottom-6 right-6 w-12 h-12 rounded-full bg-white dark:bg-neutral-950 text-neutral-900 dark:text-white border border-neutral-200 dark:border-neutral-800 shadow-lg hidden hover:scale-105 transition z-40 flex items-center justify-center">
+    <svg class="absolute inset-0 w-full h-full -rotate-90" viewBox="0 0 48 48" aria-hidden="true">
+      <circle cx="24" cy="24" r="20" fill="none" stroke="currentColor" stroke-opacity="0.12" stroke-width="3" />
+      <circle id="back-to-top-ring" cx="24" cy="24" r="20" fill="none" stroke="rgb(var(--accent-500))"
+        stroke-width="3" stroke-linecap="round" stroke-dasharray="125.6" stroke-dashoffset="125.6" />
+    </svg>
+    <i class="fas fa-arrow-up text-xs relative z-10 text-primary-600 dark:text-primary-400"></i>
   </button>
 
   <!-- Toast -->
   <div id="toast"
-    class="fixed top-24 right-4 translate-x-[150%] transition-all duration-500 bg-slate-900 text-white px-5 py-3 rounded-2xl shadow-2xl z-[999]">
+    class="fixed top-24 right-4 translate-x-[150%] transition-all duration-500 bg-black border border-neutral-800 text-white px-5 py-3 rounded-2xl shadow-2xl z-[999]">
     Message sent successfully!
   </div>
 
-  <script>
-    const mobileMenuButton = document.getElementById("mobile-menu-button");
-    const mobileMenu = document.getElementById("mobile-menu");
-
-    let isOpen = false;
-
-    mobileMenuButton.addEventListener("click", () => {
-      isOpen = !isOpen;
-
-      if (isOpen) {
-        mobileMenu.classList.remove("hidden");
-        setTimeout(() => {
-          mobileMenu.classList.remove("opacity-0", "-translate-y-5");
-          mobileMenu.classList.add("opacity-100", "translate-y-0");
-        }, 10);
-      } else {
-        mobileMenu.classList.remove("opacity-100", "translate-y-0");
-        mobileMenu.classList.add("opacity-0", "-translate-y-5");
-
-        setTimeout(() => {
-          mobileMenu.classList.add("hidden");
-        }, 300);
-      }
-    });
-
-    // Klik link → nutup + animasi
-    document.querySelectorAll(".mobile-link").forEach(link => {
-      link.addEventListener("click", () => {
-        mobileMenu.classList.remove("opacity-100", "translate-y-0");
-        mobileMenu.classList.add("opacity-0", "-translate-y-5");
-
-        setTimeout(() => {
-          mobileMenu.classList.add("hidden");
-          isOpen = false;
-        }, 300);
-      });
-    });
-
-    // Theme Toggle
-    const themeToggle = document.getElementById("theme-toggle");
-    const themeIcon = document.getElementById("theme-icon");
-
-    if (
-      localStorage.getItem("theme") === "dark" ||
-      (!localStorage.getItem("theme") && window.matchMedia("(prefers-color-scheme: dark)").matches)
-    ) {
-      document.documentElement.classList.add("dark");
-      themeIcon.classList.replace("fa-moon", "fa-sun");
-    }
-
-    themeToggle.addEventListener("click", () => {
-      document.documentElement.classList.toggle("dark");
-
-      if (document.documentElement.classList.contains("dark")) {
-        localStorage.setItem("theme", "dark");
-        themeIcon.classList.replace("fa-moon", "fa-sun");
-      } else {
-        localStorage.setItem("theme", "light");
-        themeIcon.classList.replace("fa-sun", "fa-moon");
-      }
-    });
-
-    // Back To Top
-    const backToTop = document.getElementById("back-to-top");
-
-    window.addEventListener("scroll", () => {
-      if (window.scrollY > 300) {
-        backToTop.classList.remove("hidden");
-      } else {
-        backToTop.classList.add("hidden");
-      }
-    });
-
-    backToTop.addEventListener("click", () => {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    });
-
-    // Reveal Animation
-    const reveals = document.querySelectorAll(".reveal");
-
-    function revealOnScroll() {
-      reveals.forEach((el) => {
-        const windowHeight = window.innerHeight;
-        const elementTop = el.getBoundingClientRect().top;
-        const visiblePoint = 100;
-
-        if (elementTop < windowHeight - visiblePoint) {
-          el.classList.add("active");
-        }
-      });
-    }
-
-    window.addEventListener("scroll", revealOnScroll);
-    revealOnScroll();
-
-    // Fake Contact Form Toast
-    const contactForm = document.getElementById("contact-form");
-    const toast = document.getElementById("toast");
-
-    contactForm.addEventListener("submit", function (e) {
-      e.preventDefault();
-
-      toast.classList.remove("translate-x-[150%]");
-      toast.classList.add("translate-x-0");
-
-      setTimeout(() => {
-        toast.classList.remove("translate-x-0");
-        toast.classList.add("translate-x-[150%]");
-      }, 2500);
-
-      contactForm.reset();
-    });
-  </script>
 </body>
 
 </html>
